@@ -110,6 +110,12 @@ function pintarTodo() { pintarPersonas(); pintarRegistro(); pintarAnalisis(); pi
 document.addEventListener('focusin', e => { if (e.target.matches('#registro input, #registro select')) ultimoCampo = e.target; });
 document.addEventListener('input', e => {
   const el = e.target;
+  const k = el.dataset.k || (el.dataset.l && el.dataset.l + '.' + el.dataset.i + '.' + el.dataset.f);
+  if (k) {
+    delete P().evidencia[k];
+    const ev = el.parentElement.querySelector(':scope > .evid');
+    if (ev) ev.textContent = '';
+  }
   if (el.dataset.k) { setPath(P().datos, el.dataset.k, convertir(el)); marcarFecha(el); if (el.dataset.k === 'nombre') pintarPersonas(); if (el.dataset.k !== 'constancia') invalidar(); }
   if (el.dataset.l) { const v = el.dataset.t === 'int' ? (el.value === '' ? null : parseInt(el.value, 10)) : el.value.trim(); P().datos[el.dataset.l][+el.dataset.i][el.dataset.f] = v; diasCalendario(); invalidar(); }
   if (el.dataset.fc) { P().ficha.campos[el.dataset.fc] = el.value; }

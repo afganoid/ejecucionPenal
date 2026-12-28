@@ -346,3 +346,62 @@ Crédito reconocido: del 03/03/2024 al 06/03/2024, 4 días.`)]);
   assert.deepEqual(resultado.datos, {});
   assert.match(resultado.advertencias.join(' '), /sentencia_fecha.*Duración de pena ambigua.*superpuestos/);
 });
+
+test('la edición del registro quita la cita anterior y un candidato puede volver a citar el campo', async t => {
+  const listeners = new Map(), nodos = new Map();
+  const escuchar = id => (tipo, fn) => listeners.set(id + ':' + tipo, fn);
+  const evento = (id, tipo, target) => listeners.get(id + ':' + tipo)({ target });
+  const nodo = id => {
+    if (!nodos.has(id)) nodos.set(id, { value: '', classList: { toggle() {} }, addEventListener: escuchar(id) });
+    return nodos.get(id);
+  };
+  const campo = dataset => {
+    const cita = { textContent: '' };
+    return { dataset, cita, tagName: 'INPUT', classList: { contains: () => false },
+      parentElement: { querySelector: () => cita }, matches: () => true, closest: () => null,
+      dispatchEvent(e) { evento('document', e.type, this); } };
+  };
+  const vencimiento = campo({ k: 'vencimiento_judicial' });
+  const abono = campo({ l: 'creditos', i: '0', f: 'desde' });
+  const sinCita = campo({ k: 'constancia' });
+  sinCita.parentElement.querySelector = () => null;
+  sinCita.tagName = 'TEXTAREA';
+  globalThis.document = { querySelector: nodo, querySelectorAll: sel => sel === '[data-k]' ? [vencimiento, sinCita] : [],
+    body: { contains: () => true }, addEventListener: escuchar('document') };
+  globalThis.window = { addEventListener() {} };
+  t.after(() => { delete globalThis.document; delete globalThis.window; });
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: false }));
+  let terminarArranque;
+  const arranque = new Promise(resolve => { terminarArranque = resolve; });
+  t.mock.method(console, 'error', e => {
+    assert.equal(e.code, 'ERR_UNSUPPORTED_ESM_URL_SCHEME');
+    terminarArranque();
+  });
+  await import('../assets/app.js');
+  await arranque;
+
+  const texto = 'Vencimiento judicial: 15/03/2030.\nPeríodo anterior reconocido: del 01/05/2024 al 04/05/2024, cuatro días.';
+  nodo('#archivos').files = [new File([texto], 'Cómputo ficticio.txt')];
+  await evento('#procesar', 'click');
+  const citaOriginal = vencimiento.cita.textContent;
+  assert.match(citaOriginal, /Cómputo ficticio.*15\/03\/2030/);
+  assert.match(nodo('#lista-creditos').innerHTML, /data-ev="creditos\.0\.desde">Cómputo ficticio/);
+  abono.cita.textContent = 'Cómputo ficticio: «01/05/2024»';
+
+  vencimiento.value = '16/03/2030';
+  abono.value = '02/05/2024';
+  sinCita.value = 'Constancia ficticia';
+  for (const el of [vencimiento, abono, sinCita]) evento('document', 'input', el);
+  assert.equal(vencimiento.cita.textContent, '');
+  assert.equal(abono.cita.textContent, '');
+  evento('#persona', 'change', { value: '0' });
+  assert.equal(vencimiento.value, '16/03/2030');
+  assert.equal(vencimiento.cita.textContent, '');
+  assert.match(nodo('#lista-creditos').innerHTML, /data-ev="creditos\.0\.desde"><\/span>/);
+  assert.match(nodo('#lista-creditos').innerHTML, /data-ev="creditos\.0\.hasta">Cómputo ficticio/);
+
+  evento('document', 'focusin', vencimiento);
+  evento('document', 'click', { closest: () => ({ dataset: { cand: '0' } }) });
+  assert.equal(vencimiento.value, '15/03/2030');
+  assert.match(vencimiento.cita.textContent, /Cómputo ficticio.*15\/03\/2030/);
+});
