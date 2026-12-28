@@ -244,6 +244,26 @@ test('identifica a la persona en el dispositivo y no copia su pena a otro regist
   assert.equal(extraerRegistro([doc('Dispositivo ficticio.txt', dispositivos[0])]).datos.pena.anos, 5);
 });
 
+test('el dispositivo conserva «Apellido, Nombre» y distingue las cláusulas después de una coma', () => {
+  for (const [nombre, dispositivo] of [
+    ['Pérez García, Juan Carlos', 'Condenar a Pérez García, Juan Carlos a la pena de cinco años de prisión.'],
+    ['Pérez, Juan Carlos', 'Imponer a Pérez, Juan Carlos la pena de cinco años de prisión.'],
+    ['Pérez García, Juan Carlos', 'Condenar a Pérez García, Juan Carlos, DNI ficticio, a cinco años de prisión.'],
+    ...['DNI ficticio', 'D.N.I. ficticio', 'argentino', 'nacido en una localidad ficticia',
+      'alias Otro Nombre', 'titular de un documento ficticio', 'de nacionalidad argentina']
+      .map(clausula => ['Juan Carlos Pérez García', `Condenar a Juan Carlos Pérez García, ${clausula}, a cinco años de prisión.`]),
+    ['Juan Carlos Pérez García', 'Condenar a Juan Carlos Pérez García a cinco años de prisión, con costas.'],
+  ]) {
+    const fuente = doc('Dispositivo ficticio.txt', dispositivo);
+    const sinEncabezado = extraerRegistro([fuente]);
+    assert.equal(sinEncabezado.datos.nombre, nombre, dispositivo);
+    comprobarCitas(sinEncabezado.datos, sinEncabezado.evidencia, [fuente]);
+    const conEncabezado = extraerRegistro([doc('Encabezado ficticio.txt', 'Apellido y nombre: ' + nombre), fuente]);
+    assert.equal(conEncabezado.datos.nombre, nombre, dispositivo);
+    assert.deepEqual(conEncabezado.advertencias, [], dispositivo);
+  }
+});
+
 test('lee identidad y fechas de una tabla extraída de Word', () => {
   const fuentes = [doc('Sentencia ficticia.docx', 'Apellido y nombre | Persona Inventada\nFecha de nacimiento | 1.1.1990 | Fecha de sentencia | 14/12/2025', 'docx')];
   const { datos, evidencia } = extraerRegistro(fuentes);

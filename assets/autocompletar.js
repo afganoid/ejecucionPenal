@@ -132,7 +132,12 @@ export function extraerRegistro(fuentes) {
     const actual = esAntecedente ? '' : t.slice(0, inicioAntecedente?.index ?? t.length);
     const anterior = esAntecedente ? t : inicioAntecedente ? ' '.repeat(inicioAntecedente.index) + t.slice(inicioAntecedente.index) : '';
     const inicioPena = String.raw`(?:${cantidad}\s+(?:anos?|mes(?:es)?|dias?)|(?:prision|reclusion)\s+perpetua)\b`;
-    extraer('nombre', String.raw`(?:condenar|imponer)\s+a\s+${nombre}(?=[ \t]*[,.;]|\s+(?:como autor[a]?\b|por el delito\b|(?:a\s+)?(?:(?:la|una)\s+pena\b|${inicioPena})))`, m => literal(m, m[1]), actual);
+    const continuacion = String.raw`(?:como autor[a]?\b|por el delito\b|(?:a\s+)?(?:(?:la|una)\s+pena\b|${inicioPena}))`;
+    const palabraNombre = String.raw`(?!${continuacion})[a-z][a-z'’-]+`;
+    const palabrasNombre = String.raw`(?:[ \t]+${palabraNombre})`;
+    const clausula = String.raw`(?:d\.?[ \t]*n\.?[ \t]*i|documento|argentin[oa]|nacid[oa]|alias|titular|de|con|sin|en|identificad[oa]|domiciliad[oa]|hij[oa]|quien)\b`;
+    const invertido = String.raw`${palabraNombre}${palabrasNombre}{0,9}?[ \t]*,[ \t]*(?!${clausula})${palabraNombre}${palabrasNombre}{0,9}?`;
+    extraer('nombre', String.raw`(?:condenar|imponer)\s+a\s+(${invertido}|${palabraNombre}${palabrasNombre}{1,9}?)(?=[ \t]*[,.;]|\s+${continuacion})`, m => literal(m, m[1]), actual);
     const fechaCampo = (k, etiqueta, parte = actual) => extraer(k, String.raw`(?:${etiqueta})\s*[:|]?\s*(${fecha})\b`, m => fechaValida(m[1]), parte);
     for (const [k, etiqueta] of fechasActuales) fechaCampo(k, etiqueta);
     // El nacimiento también puede estar identificado en el informe de antecedentes.
