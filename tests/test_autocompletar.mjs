@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extraerRegistro, aplicarRegistro, crearFuentesPorPersona } from '../assets/autocompletar.js';
+import { extraerRegistro, aplicarRegistro, crearFuentesPorPersona, registroDeOtraPersona } from '../assets/autocompletar.js';
 
 const doc = (fuente, texto, metodo = 'texto') => ({ fuente, texto, metodo });
 const sentencia = doc('Sentencia ficticia.pdf p. 1', `Apellido y nombre: Ejemplo, Alma Imaginaria
@@ -202,6 +202,23 @@ test('cada persona se autocompleta con sus propias cargas y los registros sin as
   assert.equal(segunda.datos.vencimiento_judicial, '15/08/2030');
   assert.equal(segunda.datos.nacimiento, undefined);
   assert.equal(fuentesPorPersona.para(abierta, todas), todas);
+});
+
+test('detecta citas de otro registro al volver a subir el mismo documento sin nombre', () => {
+  const fuentesPorPersona = crearFuentesPorPersona();
+  const primera = nuevaPersona(), segunda = nuevaPersona(), personas = [primera, segunda];
+  fuentesPorPersona.agregar(primera, [computo]);
+  fuentesPorPersona.agregar(segunda, [{ ...computo }]);
+  const todas = [computo, { ...computo }];
+
+  aplicarRegistro(primera, extraerRegistro(fuentesPorPersona.para(primera, todas)));
+  const resultado = extraerRegistro(fuentesPorPersona.para(segunda, todas));
+  assert.equal(resultado.datos.nombre, undefined);
+  assert.equal(resultado.datos.vencimiento_judicial, primera.datos.vencimiento_judicial);
+  assert.equal(registroDeOtraPersona(personas, segunda, resultado), true);
+  assert.equal(registroDeOtraPersona(personas, primera, resultado), false);
+  const otroComputo = extraerRegistro([{ ...computo, fuente: 'Distinto cómputo ficticio.pdf p. 2' }]);
+  assert.equal(registroDeOtraPersona(personas, segunda, otroComputo), false);
 });
 
 test('identifica a la persona en el dispositivo y no copia su pena a otro registro', () => {

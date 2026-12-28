@@ -1,5 +1,5 @@
 import { leerArchivos, detectarCandidatos } from './extraccion.js';
-import { extraerRegistro, aplicarRegistro, crearFuentesPorPersona } from './autocompletar.js';
+import { extraerRegistro, aplicarRegistro, crearFuentesPorPersona, registroDeOtraPersona } from './autocompletar.js';
 
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/';
 const KEYS = ['regimen_abierto_local', 'st_local', 'la_previa_lc', 'lc', 'la_agotamiento', 'regimen_preparatorio'];
@@ -181,12 +181,7 @@ function autocompletarRegistro() {
   const persona = P();
   const fuentes = fuentesPorPersona.para(persona, state.fuentes);
   const extraido = extraerRegistro(fuentes);
-  const citas = new Set(Object.values(extraido.evidencia));
-  const nombre = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[,\s]+/g, ' ').trim();
-  const nombreExtraido = nombre(extraido.datos.nombre);
-  const otraPersona = state.personas.some(p => p !== persona &&
-    ((nombreExtraido && nombre(p.datos.nombre) === nombreExtraido) ||
-      (fuentes === state.fuentes && Object.values(p.evidencia).some(cita => citas.has(cita)))));
+  const otraPersona = registroDeOtraPersona(state.personas, persona, extraido);
   const resultado = otraPersona ? { aplicados: [], omitidos: [], advertencias: [...extraido.advertencias,
     'Los datos extraídos ya están asociados a otra persona. Seleccioná ese registro o separá los documentos.'] } : aplicarRegistro(persona, extraido);
   if (resultado.aplicados.length) invalidar();
