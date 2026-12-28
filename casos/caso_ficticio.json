@@ -1,0 +1,24 @@
+{
+  "descripcion": "Caso íntegramente ficticio para demostración. Fechas del ejemplo de la calculadora, sin nombre ni identificadores reales.",
+  "datos": {
+    "nombre": "CASO FICTICIO 1",
+    "nacimiento": "28/11/1997",
+    "hecho_desde": "30/08/2025",
+    "hecho_hasta": "13/09/2025",
+    "sentencia_fecha": "01/12/2025",
+    "delitos": [{"texto": "Robo", "ley": "CP", "art": "164", "inc": "", "parr": ""}],
+    "pena": {"tipo": "prision", "anos": 1, "meses": 4, "dias": 0, "accesoria_art52": false, "unificacion": false},
+    "otras_causas": "No surge",
+    "inicio": "13/09/2025",
+    "creditos_modo": "ninguno_comprobado",
+    "creditos": [],
+    "interrupciones_modo": "continuidad_comprobada",
+    "interrupciones": [],
+    "vencimiento_judicial": "13/01/2027",
+    "estimulo_educativo": false,
+    "reincidencia_declarada": "si",
+    "antecedente": {"existe": "no_surge"},
+    "constancia": ""
+  },
+  "evidencia": {"vencimiento_judicial": "Cómputo ficticio p. 1: «vence el 13/01/2027»"}
+}

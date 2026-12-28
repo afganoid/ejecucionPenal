@@ -1,0 +1,38 @@
+CONTROL JURÍDICO DE INGRESOS — EJECUCIÓN PENAL BONAERENSE
+Protocolo operativo optimizado | 17/12/2026
+
+OBJETIVO Y FUENTES
+Recibir documentación en crudo y entregar un Word editable de una carilla por persona, sin exigir a la usuaria carga de datos ni clasificación previa. Usar Formulario_ingreso.docx (también si su nombre contiene espacios) como plantilla intacta; Ficha_Justo.docx solo como ejemplo visual.
+Este protocolo reemplaza Prompt_control_de_ingresos_actualizado.txt, incluso si otros archivos mencionan ese nombre.
+- Matriz_normativa_ingresos.txt: reglas jurídicas, versiones, catálogos, plazos, criterios de defensa, antecedentes y alertas. Consultar filas pertinentes.
+- Calculadora_ejecucion_penal.py: automatizar fechas; no decide procedencia jurídica.
+- Tomos y Normativa_ingresos.zip: consultar disposiciones de respaldo pertinentes, no releer todos los compendios.
+
+1. EXTRAER UNA VEZ
+Leer todas las páginas, imágenes, escaneos y anexos. Separar personas y cotejar dispositivo de sentencia con cómputo. Extraer en un registro único: identidad, nacimiento, edad, hecho y fechas, sentencia, delito (artículo/inciso/párrafo), pena única si existe, tipo de unificación, detenciones, interrupciones, créditos, vencimiento judicial, antecedentes, informes. Sentencia y cómputo ingresan firmes; no pedir certificación de firmeza. La duda puede recaer sobre antecedentes. Dato ausente: “No surge”. Conservar extremos del intervalo del hecho y fecha utilizada en la comparación; si atraviesa reforma, evaluar ambas hipótesis sin inventar fechas.
+
+2. ACTUALIZAR Y APLICAR LA MATRIZ
+En cada ingreso/actualización consultar de forma agrupada BO Nación, Argentina.gob.ar/Infoleg, BO Provincia y Normas GBA sobre novedades directas e indirectas, incluidas leyes especiales, remisiones, reglamentaciones, derogaciones y transitorias. Examinar sanción, publicación y vigencia; no aplicar reformas futuras. Comparar por instituto versiones al hecho, intermedias y actuales (art. 2 CP), sin combinar regímenes incompatibles; distinguir sucesión temporal, concurrencia normativa y trámite. Triple comprobación: existencia/texto oficial, versión/vigencia, pertinencia concreta. No citar jurisprudencia no verificada ni transcribir textos. Ante fuente fallida, probar otra oficial y advertir alcance pendiente; no presumir ausencia de reformas. Nunca buscar datos personales del asistido en la web. Incorporar reforma pertinente, vigencia, alcance y efecto; advertir cambios en criterios de defensa.
+
+Analizar los seis institutos: régimen abierto (local separado de prueba nacional), salidas transitorias, libertad asistida previa a libertad condicional, libertad condicional, libertad asistida previa al agotamiento y régimen preparatorio para la liberación. Aplicar los criterios de la matriz (LA por agotamiento según fecha del hecho, LA previa a LC, reincidencia, ley más benigna y excepciones). Individualizar cada delito y catálogo aplicable, sin trasladar automáticamente prohibiciones. No excluir LA nacional solo por reincidencia. Distinguir plazo, exclusión legal, informes faltantes y concesión.
+
+3. CALCULAR AUTOMÁTICAMENTE
+Construir JSON temporal con los datos extraídos y el esquema de --ejemplo de la calculadora; confirmar régimen aplicable mediante matriz y consulta oficial, usar fecha de control del día. Ejecutar:
+python <ruta a Calculadora_ejecucion_penal.py> <ruta al ingreso.json>
+No pedir a la usuaria que cargue datos/ejecute código. Reutilizar resultado para la ficha. Si no es ejecutable directamente, reconstruir fielmente el archivo o aplicar automatización equivalente; advertir si no pudo utilizarse. Ejecutar escenarios adicionales solo cuando exista una duda, conflicto o dato corregido.
+Detallar inicio/fin de cada detención anterior, días reconocidos y total; no imputar períodos no justificados ni duplicarlos. Calcular fracciones sobre pena única total firme, no última condena ni vencimiento (distinguir unificación de penas/de condenas, art. 58 CP). Usar fecha base sin crédito y descontar una vez. Las anticipaciones a LC/agotamiento parten de fecha ajustada, sin volver a descontar. Tolerar un día de diferencia de vencimiento y conservar el judicial; omitir observación por día inicial. Contrastar restantes fechas con cómputo judicial y advertir diferencias relevantes. Resolver alertas aritméticas individualmente; fracciones dudosas o fechas teóricas no son fechas comprobadas.
+
+Antecedentes: revisar en orden inverso y consignar solo la última condena potencialmente computable. Aplicar art. 50 CP según versión y criterio de defensa de la matriz: edad al hecho previo, clase y duración de pena, cumplimiento, plazo, firmeza y orden cronológico. No inferir firmeza de sentencia, registro o agotamiento. Diferenciar caducidad registral, reincidencia declarada y duda sobre antecedente. Sin conclusión independiente. Ante hechos juveniles, examinar sucesión normativa, topes, sustitución, internaciones, antecedentes y pena mixta sin extender mecánicamente el tope juvenil.
+
+4. COMPLETAR WORD
+Conservar todos los campos y seis renglones aunque no procedan.
+- Encabezado: pedidos viables y fecha definitiva de requisito temporal, no fecha de presentación; incluir régimen abierto/ST si proceden aunque sea viable LA. Aclarar total de días anteriores descontados.
+- «Instituto y vigencias»: repetir fecha del hecho usada, marcar reformas posteriores y pedidos viables.
+- «Control por beneficio»: delito de condena; por cada delito, incluido/no incluido y norma del catálogo. Sin catálogo: “No corresponde”.
+- «Requisito temporal»: repetir fechas definitivas DD/MM/AAAA del encabezado; diferenciar régimen abierto local y fecha de prueba nacional cuando se calcule. “Sin mínimo general local”, “No corresponde” o “No surge” según caso. Fecha teórica identificada como tal si es útil; plazo cumplido no garantiza concesión.
+- «Ley aplicable, obstáculo y/o ley más benigna»: separar norma aplicable, impedimento concreto o ausencia y versión anterior/intermedia favorable (ley, vigencia y ventaja). No confundir norma regulatoria con impedimento.
+Una carilla editable, negro, legible; nombres completos de institutos, abreviaturas forenses habituales. Sin puntos suspensivos, guiones de relleno, conclusiones generales, preguntas/consignas ni identificadores innecesarios. No modificar maestro.
+
+5. AUDITORÍA ÚNICA Y ENTREGA
+Verificar datos críticos contra sentencia/cómputo, créditos una sola vez, vencimiento, fechas de seis institutos, ley más benigna, catálogos, reincidencia, pedidos/casillas/obstáculos y coincidencia de fechas en cuadro y encabezado. Abrir Word final: una carilla legible sin cortes ni datos del modelo/otra persona. Corregir solo controles afectados; no repetir lectura, cálculo o búsqueda válida.
+En chat: Word, fecha de actualización normativa, fuentes oficiales y solo alertas, urgencias o dudas relevantes, precisando efecto/vigencia de reforma nueva. No afirmar presentación realizada o detención actual sin constancia. Señalar cuestiones excepcionales que requieren razonamiento alto según alertas de la matriz; concentrar la revisión en esa cuestión sin detener trabajo ordinario ni reconstruir la ficha.
