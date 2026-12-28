@@ -112,7 +112,7 @@ export function extraerRegistro(fuentes) {
         else anotar(claves, v, cita);
       }
     };
-    const nombre = String.raw`([a-z][a-z'’-]+(?:[ ,]+[a-z][a-z'’-]+){1,9})`;
+    const nombre = String.raw`([a-z][a-z'’-]+(?:[ ,]+[a-z][a-z'’-]+){1,9}?)`;
     extraer('nombre', String.raw`(?:apellido y nombre|nombre(?: y apellido)?|(?:persona )?(?:condenad[oa]|imputad[oa]))${separador}${nombre}(?=[ \t]*(?:[.;\n(|]|$))`, m => literal(m, m[1]));
     extraer((_, cita) => advertencias.add('Múltiples personas mencionadas: ' + cita),
       String.raw`(?:condenados|imputados)\s*:[^\n;]+`);
@@ -121,7 +121,8 @@ export function extraerRegistro(fuentes) {
     const esAntecedente = /\b(?:rnr|antecedentes)\b/.test(plegar(fuente).replace(/_/g, ' '));
     const actual = esAntecedente ? '' : t.slice(0, inicioAntecedente?.index ?? t.length);
     const anterior = esAntecedente ? t : inicioAntecedente ? ' '.repeat(inicioAntecedente.index) + t.slice(inicioAntecedente.index) : '';
-    extraer('nombre', String.raw`condenar a ${nombre}(?=\s+a la pena de\b)`, m => literal(m, m[1]), actual);
+    const inicioPena = String.raw`(?:${cantidad}\s+(?:anos?|mes(?:es)?|dias?)|(?:prision|reclusion)\s+perpetua)\b`;
+    extraer('nombre', String.raw`(?:condenar|imponer)\s+a\s+${nombre}(?=[ \t]*[,.;]|\s+(?:como autor[a]?\b|por el delito\b|(?:a\s+)?(?:(?:la|una)\s+pena\b|${inicioPena})))`, m => literal(m, m[1]), actual);
     const fechaCampo = (k, etiqueta, parte = actual) => extraer(k, String.raw`(?:${etiqueta})\s*[:|]?\s*(${fecha})\b`, m => fechaValida(m[1]), parte);
     for (const [k, etiqueta] of fechasActuales) fechaCampo(k, etiqueta);
     // El nacimiento también puede estar identificado en el informe de antecedentes.

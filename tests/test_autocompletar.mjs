@@ -155,6 +155,29 @@ test('cada persona se autocompleta con sus propias cargas y los registros sin as
   assert.equal(fuentesPorPersona.para(abierta, todas), todas);
 });
 
+test('identifica a la persona en el dispositivo y no copia su pena a otro registro', () => {
+  const dispositivos = [
+    'Condenar a Bruno Ficticio a cinco años de prisión.',
+    'Condenar a Bruno Ficticio a la pena de cinco años de prisión.',
+    'Condenar a Bruno Ficticio como autor del delito a cinco años de prisión.',
+    'Condenar a Bruno Ficticio por el delito a cinco años de prisión.',
+    'Condenar a Bruno Ficticio, como autor, a cinco años de prisión.',
+    'Imponer a Bruno Ficticio la pena de cinco años de prisión.',
+  ];
+  for (const texto of dispositivos) {
+    const fuentes = [doc('Dispositivo ficticio.txt', texto)];
+    const resultado = extraerRegistro(fuentes);
+    assert.equal(resultado.datos.nombre, 'Bruno Ficticio', texto);
+    comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
+    const persona = nuevaPersona();
+    persona.datos.nombre = 'Alma Imaginaria';
+    assert.match(aplicarRegistro(persona, resultado).advertencias.join(' '), /no coincide/);
+    assert.deepEqual(persona.datos.pena, {});
+    assert.deepEqual(persona.evidencia, {});
+  }
+  assert.equal(extraerRegistro([doc('Dispositivo ficticio.txt', dispositivos[0])]).datos.pena.anos, 5);
+});
+
 test('lee identidad y fechas de una tabla extraída de Word', () => {
   const fuentes = [doc('Sentencia ficticia.docx', 'Apellido y nombre | Persona Inventada\nFecha de nacimiento | 1.1.1990 | Fecha de sentencia | 14/12/2025', 'docx')];
   const { datos, evidencia } = extraerRegistro(fuentes);
