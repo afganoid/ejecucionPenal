@@ -32,6 +32,9 @@ async function zipLib() {
   return window.JSZip;
 }
 
+// Tamaño declarado en el directorio central del ZIP: se controla antes de descomprimir.
+const declarado = i => (i._data && i._data.uncompressedSize) || 0;
+
 const limpiar = t => String(t || '').replace(/\u0000/g, '').replace(/[ \t]+\n/g, '\n').trim();
 
 function textoXmlWord(xml) {
@@ -76,6 +79,7 @@ async function leerUno(nombre, bytes, out, ctx, op, nivel) {
     const z = await JSZip.loadAsync(bytes);
     const items = Object.values(z.files).filter(i => !i.dir && !i.name.startsWith('__MACOSX/') && !i.name.split('/').pop().startsWith('.'));
     if (items.length > LIMITES.archivosZip) throw new Error('ZIP con más de ' + LIMITES.archivosZip + ' archivos.');
+    if (items.reduce((s, i) => s + declarado(i), 0) > LIMITES.bytes) throw new Error('ZIP excede 60 MiB descomprimidos.');
     let suma = 0;
     for (const i of items) {
       const b = await i.async('uint8array'); suma += b.length;
@@ -114,6 +118,7 @@ async function leerUno(nombre, bytes, out, ctx, op, nivel) {
   } else if (ext === 'docx') {
     const JSZip = await zipLib();
     const z = await JSZip.loadAsync(bytes);
+    if (Object.values(z.files).reduce((s, i) => s + declarado(i), 0) > LIMITES.bytes) { add(nombre, '[DOCX excede 60 MiB descomprimidos: no procesado]', 'omitido'); return; }
     const partes = Object.keys(z.files).filter(n => /^word\/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(n)).sort();
     let texto = '';
     for (const n of partes) texto += (n === 'word/document.xml' ? '' : '\n[' + n.replace('word/', '') + ']\n') + textoXmlWord(await z.file(n).async('string'));
