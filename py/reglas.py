@@ -132,6 +132,8 @@ def delito_norm(d):
 
 
 def evaluar(delito, version):
+    if not delito["art"]:
+        return {"resultado": "revisar", "norma": version["id"], "motivo": "Falta artículo"}
     if version.get("historico"):
         return {"resultado": "revisar", "norma": version["id"], "motivo": version.get("nota", "Versión histórica")}
     if version.get("sin_catalogo"):
@@ -190,7 +192,8 @@ def analizar(datos, fecha_control):
     nac = _fecha_segura(datos.get("nacimiento"), "Nacimiento", errores)
     pena = datos.get("pena") or {}
     perpetua = pena.get("tipo") == "perpetua"
-    delitos = [delito_norm(d) for d in datos.get("delitos") or [] if d.get("art")]
+    delitos = [delito_norm(d) for d in datos.get("delitos") or [] if any(str(d.get(k) or "").strip() for k in ("art", "texto", "inc", "parr"))]
+    if any(not d["art"] for d in delitos): alerta("Delito sin artículo: catálogos en revisión hasta precisar la calificación.")
     if h0 and h1 and h1 < h0: errores.append("Intervalo del hecho invertido."); h1 = h0
     if not h0: alerta("No surge fecha del hecho: no se selecciona versión normativa (no usar fecha de sentencia).")
     if not delitos: alerta("Sin calificación por artículo: no es posible controlar catálogos.")
