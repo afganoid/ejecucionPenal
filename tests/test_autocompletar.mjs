@@ -1,0 +1,178 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { extraerRegistro, aplicarRegistro } from '../assets/autocompletar.js';
+
+const doc = (fuente, texto, metodo = 'texto') => ({ fuente, texto, metodo });
+const sentencia = doc('Sentencia ficticia.pdf p. 1', `Apellido y nombre: Ejemplo, Alma Imaginaria
+Fecha de nacimiento: 2 de abril de 1990
+Hecho: desde 01/06/2024 hasta el 04-06-2024
+Fecha de sentencia: 10.10.2025
+Calificación legal: robo agravado (art. 166, inciso 2, segundo párrafo del Código Penal)
+Pena única firme: cinco (5) años, dos meses y diez días de prisión.
+Con accesoria del art. 52 CP.
+Unificación de condenas, suma aritmética art. 58 CP.
+Otras causas: ninguna según certificación ficticia.
+Reincidencia declarada: sí.`);
+const computo = doc('Cómputo ficticio.pdf p. 2', `Detenida desde el 05/06/2024.
+Período anterior reconocido: del 01/05/2024 al 04/05/2024, cuatro días.
+Período anterior reconocido: del 11/05/2024 al 13/05/2024, 3 días.
+Interrupción: desde 01/07/2024; reinicio el 05/07/2024.
+Vencimiento judicial: 13 de septiembre de 2029.
+Ingreso efectivo al período de prueba: 01/02/2026.
+Estímulo educativo: concedido.`);
+const antecedentes = doc('Informe de antecedentes ficticio.pdf p. 1', `Nombre: EJEMPLO, ALMA IMAGINARIA
+Última condena
+Fecha de condena: 15/03/2018.
+Pena: un año, tres meses y cinco días de prisión.
+Fecha del hecho anterior: 21/03/2017.
+Firmeza: 01/05/2018.
+Cumplimiento: 12/06/2019.
+Cumplimiento previo al nuevo hecho: total.
+Dos o más condenas privativas de libertad: sí.`);
+const nuevaPersona = () => ({
+  datos: { delitos: [{ ley: 'CP' }], pena: {}, antecedente: {}, creditos: [], interrupciones: [],
+    creditos_modo: 'no_surge', interrupciones_modo: 'no_surge', reincidencia_declarada: 'no_surge' },
+  evidencia: {},
+});
+function comprobarCitas(datos, evidencia, fuentes, ruta = '') {
+  for (const [k, v] of Object.entries(datos)) {
+    const clave = ruta ? ruta + '.' + k : k;
+    if (v && typeof v === 'object') comprobarCitas(v, evidencia, fuentes, clave);
+    else {
+      const cita = evidencia[clave];
+      const fuente = fuentes.find(f => cita?.startsWith(f.fuente + ': «'));
+      assert.ok(fuente, clave + ': ' + cita);
+      const contexto = cita.slice(fuente.fuente.length + 3, -1);
+      assert.ok(contexto.length && contexto.length <= 160 && cita.endsWith('»'), clave + ': ' + cita);
+      assert.ok(fuente.texto.replace(/\s+/g, ' ').includes(contexto), clave + ': ' + contexto);
+    }
+  }
+}
+
+test('extrae un expediente ficticio completo y conserva una cita por campo, incluso en las filas', () => {
+  const fuentes = [sentencia, computo, antecedentes];
+  const resultado = extraerRegistro(fuentes);
+  assert.deepEqual(resultado.datos, {
+    nombre: 'Ejemplo, Alma Imaginaria', nacimiento: '02/04/1990',
+    hecho_desde: '01/06/2024', hecho_hasta: '04/06/2024', sentencia_fecha: '10/10/2025',
+    delitos: [{ texto: 'robo agravado', ley: 'CP', art: '166', inc: '2', parr: '2' }],
+    pena: { tipo: 'prision', anos: 5, meses: 2, dias: 10, accesoria_art52: true, unificacion: true,
+      unificacion_tipo: 'unificación de condenas, suma aritmética art. 58 CP' },
+    otras_causas: 'ninguna según certificación ficticia.',
+    inicio: '05/06/2024', creditos_modo: 'periodos', creditos: [
+      { desde: '01/05/2024', hasta: '04/05/2024', dias_reconocidos: 4 },
+      { desde: '11/05/2024', hasta: '13/05/2024', dias_reconocidos: 3 },
+    ],
+    interrupciones_modo: 'periodos', interrupciones: [{ desde: '01/07/2024', hasta: '05/07/2024' }],
+    vencimiento_judicial: '13/09/2029', ingreso_prueba: '01/02/2026', estimulo_educativo: true,
+    reincidencia_declarada: 'si',
+    antecedente: { existe: 'si', fecha_condena: '15/03/2018', pena_texto: 'un año, tres meses y cinco días de prisión',
+      anos: 1, meses: 3, dias: 5, hecho: '21/03/2017', firmeza: '01/05/2018', cumplimiento: '12/06/2019',
+      cumplimiento_previo: 'total', dos_condenas: 'si' },
+  });
+  assert.deepEqual(resultado.advertencias, []);
+  comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
+  const persona = nuevaPersona();
+  const aplicacion = aplicarRegistro(persona, resultado);
+  assert.deepEqual(persona.datos, resultado.datos);
+  assert.deepEqual(persona.evidencia, resultado.evidencia);
+  assert.equal(aplicacion.aplicados.length, resultado.completados);
+});
+
+test('el silencio y «no surge» no se convierten en un dato; un lote vacío no altera el registro', () => {
+  const resultado = extraerRegistro([doc('Nota ficticia.txt', `Sentencia: 01/10/2025
+Reincidencia declarada: no surge
+Estímulo educativo: no consta
+Pena: tres años de reclusión
+Se solicitó el ingreso al período de prueba el 01/01/2026.`)]);
+  assert.deepEqual(resultado.datos, { sentencia_fecha: '01/10/2025', pena: { tipo: 'reclusion', anos: 3 } });
+  for (const fuentes of [[], [doc('sin texto', ''), doc('error', 'Pena: tres años de prisión', 'error')]]) {
+    const vacio = extraerRegistro(fuentes), persona = nuevaPersona();
+    assert.deepEqual(vacio, { datos: {}, evidencia: {}, completados: 0, advertencias: [] });
+    assert.deepEqual(aplicarRegistro(persona, vacio).aplicados, []);
+    assert.deepEqual(persona, nuevaPersona());
+  }
+});
+
+test('la aplicación conserva valores manuales, incluidos false y cero, y no reemplaza delitos reales', () => {
+  const persona = nuevaPersona(), resultado = extraerRegistro([sentencia, computo]);
+  persona.datos.nombre = 'Ejemplo, Alma Imaginaria';
+  persona.datos.nacimiento = '01/01/1991';
+  persona.datos.pena = { anos: 0, meses: null, accesoria_art52: false };
+  persona.datos.delitos = [{ ley: 'CP', art: '123' }];
+  persona.datos.creditos_modo = 'ninguno_comprobado';
+  persona.evidencia.nacimiento = 'Certificación manual ficticia';
+  const aplicacion = aplicarRegistro(persona, resultado);
+  assert.equal(persona.datos.nacimiento, '01/01/1991');
+  assert.equal(persona.evidencia.nacimiento, 'Certificación manual ficticia');
+  assert.equal(persona.datos.pena.anos, 0);
+  assert.equal(persona.datos.pena.accesoria_art52, false);
+  assert.equal(persona.datos.pena.meses, 2);
+  assert.equal(persona.datos.reincidencia_declarada, 'si');
+  assert.deepEqual(persona.datos.delitos, [{ ley: 'CP', art: '123' }]);
+  assert.deepEqual(persona.datos.creditos, []);
+  assert.ok(aplicacion.omitidos.includes('delitos.0.art'));
+  assert.ok(aplicacion.omitidos.includes('creditos.0.desde'));
+  aplicarRegistro(persona, resultado, { sobrescribir: true });
+  assert.deepEqual(persona.datos.pena, resultado.datos.pena);
+  assert.deepEqual(persona.datos.delitos, resultado.datos.delitos);
+  assert.deepEqual(persona.datos.creditos, resultado.datos.creditos);
+});
+
+test('advierte fechas contrapuestas y lotes de varias personas sin copiar datos dudosos', () => {
+  const otroComputo = doc('Cómputo alternativo ficticio.pdf p. 1', 'Vencimiento judicial: 14/09/2029');
+  const resultado = extraerRegistro([sentencia, computo, otroComputo]);
+  assert.equal(resultado.datos.vencimiento_judicial, undefined);
+  assert.equal(resultado.evidencia.vencimiento_judicial, undefined);
+  assert.equal(resultado.datos.inicio, '05/06/2024');
+  assert.match(resultado.advertencias[0], /Conflicto en vencimiento_judicial.*Cómputo ficticio.*Cómputo alternativo/);
+  const mezcla = extraerRegistro([sentencia, doc('Otra sentencia ficticia.txt', 'Condenar a Persona Inventada a la pena de tres años de prisión.')]);
+  assert.deepEqual(mezcla.datos, {});
+  assert.match(mezcla.advertencias.join(' '), /Conflicto en nombre.*separá los documentos/);
+  const persona = nuevaPersona();
+  persona.datos.nombre = 'Persona Inventada';
+  assert.match(aplicarRegistro(persona, resultado).advertencias.join(' '), /no coincide/);
+  assert.deepEqual(persona.evidencia, {});
+});
+
+test('lee identidad y fechas de una tabla extraída de Word', () => {
+  const fuentes = [doc('Sentencia ficticia.docx', 'Apellido y nombre | Persona Inventada\nFecha de nacimiento | 1.1.1990 | Fecha de sentencia | 14/12/2025', 'docx')];
+  const { datos, evidencia } = extraerRegistro(fuentes);
+  assert.deepEqual(datos, { nombre: 'Persona Inventada', nacimiento: '01/01/1990', sentencia_fecha: '14/12/2025' });
+  comprobarCitas(datos, evidencia, fuentes);
+});
+
+test('reconoce fechas en letras, pena perpetua, crédito global y leyes especiales sin duplicados', () => {
+  const fuentes = [doc('Resolución ficticia.txt', `Sentencia: primero de diciembre de 2025
+Hecho: 3 de setiembre del año 2024
+Pena firme: reclusión perpetua.
+Delito: comercio de estupefacientes (artículo 5, inciso c de la Ley 23.737)
+Delito: contrabando agravado (art. 865, inc. a del Código Aduanero)
+Delito: contrabando agravado (art. 865, inc. a de la Ley 22.415)
+Crédito global judicial: cuarenta y dos (42) días.
+Sin interrupciones.
+Sin accesoria del art. 52.
+Sin unificación.
+Reincidencia declarada: no.`)];
+  const { datos, evidencia, advertencias } = extraerRegistro(fuentes);
+  assert.deepEqual(datos, {
+    sentencia_fecha: '01/12/2025', hecho_desde: '03/09/2024',
+    pena: { tipo: 'perpetua', accesoria_art52: false, unificacion: false },
+    delitos: [
+      { texto: 'comercio de estupefacientes', ley: '23737', art: '5', inc: 'c' },
+      { texto: 'contrabando agravado', ley: 'CA', art: '865', inc: 'a' },
+    ],
+    credito_global: 42, creditos_modo: 'global', interrupciones_modo: 'continuidad_comprobada', reincidencia_declarada: 'no',
+  });
+  comprobarCitas(datos, evidencia, fuentes);
+  assert.deepEqual(advertencias, []);
+});
+
+test('advierte fechas imposibles, cifras discrepantes y créditos solapados sin sumarlos', () => {
+  const resultado = extraerRegistro([doc('Cómputo ficticio con errores.txt', `Sentencia: 31/02/2025
+Pena: tres (4) años de prisión.
+Período anterior reconocido: del 01/03/2024 al 04/03/2024, 4 días.
+Crédito reconocido: del 03/03/2024 al 06/03/2024, 4 días.`)]);
+  assert.deepEqual(resultado.datos, {});
+  assert.match(resultado.advertencias.join(' '), /sentencia_fecha.*Duración de pena ambigua.*superpuestos/);
+});

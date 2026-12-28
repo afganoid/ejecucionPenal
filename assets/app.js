@@ -1,4 +1,5 @@
 import { leerArchivos, detectarCandidatos } from './extraccion.js';
+import { extraerRegistro, aplicarRegistro } from './autocompletar.js';
 
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/';
 const KEYS = ['regimen_abierto_local', 'st_local', 'la_previa_lc', 'lc', 'la_agotamiento', 'regimen_preparatorio'];
@@ -24,6 +25,7 @@ const nuevaPersona = () => ({ datos: { delitos: [{ ley: 'CP' }], creditos: [], i
 
 const state = { fuentes: [], candidatos: [], personas: [nuevaPersona()], actual: 0, estadoNormativa: null };
 const P = () => state.personas[state.actual];
+const resumenesRegistro = new WeakMap();
 let py = null, ultimoCampo = null;
 
 function estado(msg, error = false) { const e = $('#estado'); e.textContent = msg; e.classList.toggle('error', error); }
@@ -95,6 +97,8 @@ function pintarRegistro() {
     if (ev) ev.textContent = P().evidencia[el.dataset.k] || '';
   });
   pintarListas();
+  const resumen = resumenesRegistro.get(P());
+  $('#autocompletado-resumen').innerHTML = resumen ? '<p>' + esc(resumen.mensaje) + '</p>' + lista(resumen.advertencias) : '';
 }
 function pintarPersonas() {
   $('#persona').innerHTML = state.personas.map((p, i) => `<option value="${i}">${i + 1}. ${esc(p.datos.nombre || 'Sin nombre')}</option>`).join('');
@@ -120,7 +124,21 @@ function invalidar() { const p = P(); if (p.analisis || p.calculos || p.ficha) {
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.agregar) { e.preventDefault(); P().datos[t.dataset.agregar].push(t.dataset.agregar === 'delitos' ? { ley: 'CP' } : {}); pintarListas(); invalidar(); }
-  if (t.dataset.quitar) { e.preventDefault(); P().datos[t.dataset.quitar].splice(+t.dataset.i, 1); pintarListas(); invalidar(); }
+  if (t.dataset.quitar) {
+    e.preventDefault();
+    const { quitar: nombre, i } = t.dataset, indice = +i;
+    const { datos, evidencia } = P();
+    datos[nombre].splice(indice, 1);
+    for (let j = indice; j <= datos[nombre].length; j++) {
+      for (const [campo] of LISTAS[nombre]) {
+        const clave = nombre + '.' + j + '.' + campo;
+        const siguiente = evidencia[nombre + '.' + (j + 1) + '.' + campo];
+        if (siguiente && j < datos[nombre].length) evidencia[clave] = siguiente;
+        else delete evidencia[clave];
+      }
+    }
+    pintarListas(); invalidar();
+  }
   if (t.dataset.cand !== undefined) usarCandidato(state.candidatos[+t.dataset.cand]);
   if (t.dataset.fuente !== undefined) usarCandidato({ valor: '', fuente: t.dataset.fuente, contexto: t.dataset.ctx });
 });
@@ -158,14 +176,36 @@ function pintarFuentes() {
 }
 $('#buscar').addEventListener('input', pintarFuentes);
 $('#filtro-cand').addEventListener('change', pintarFuentes);
+function autocompletarRegistro() {
+  const persona = P();
+  const extraido = extraerRegistro(state.fuentes);
+  const citas = new Set(Object.values(extraido.evidencia));
+  const nombre = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[,\s]+/g, ' ').trim();
+  const nombreExtraido = nombre(extraido.datos.nombre);
+  const otraPersona = state.personas.some(p => p !== persona &&
+    ((nombreExtraido && nombre(p.datos.nombre) === nombreExtraido) || Object.values(p.evidencia).some(cita => citas.has(cita))));
+  const resultado = otraPersona ? { aplicados: [], omitidos: [], advertencias: [...extraido.advertencias,
+    'Los datos extraídos ya están asociados a otra persona. Seleccioná ese registro o separá los documentos.'] } : aplicarRegistro(persona, extraido);
+  if (resultado.aplicados.length) invalidar();
+  const { aplicados, omitidos, advertencias } = resultado;
+  const mensaje = !state.fuentes.length ? 'No hay documentos procesados.' :
+    `Campos autocompletados: ${aplicados.length}.${omitidos.length && !advertencias.length ? ' Se conservaron los datos ya cargados.' : ''} Revisá las citas y completá los faltantes.`;
+  resumenesRegistro.set(persona, { mensaje, advertencias });
+  pintarTodo();
+}
+$('#autocompletar').addEventListener('click', autocompletarRegistro);
 $('#procesar').addEventListener('click', () => tarea('Procesando documentos…', async () => {
   const files = [...$('#archivos').files];
   if (!files.length) throw new Error('Seleccioná archivos.');
+  const persona = P();
   const nuevas = await leerArchivos(files, { ocrTodo: $('#ocr-todo').checked, progreso: m => estado(m) });
   state.fuentes.push(...nuevas);
   state.candidatos = detectarCandidatos(state.fuentes);
   $('#fuentes-detalle').open = true; pintarFuentes();
-  estado('Documentos procesados: ' + nuevas.length + ' unidades. Revisá el texto y completá el registro con citas.');
+  if (persona === P()) autocompletarRegistro();
+  estado('Documentos procesados: ' + nuevas.length + ' unidades. ' + (persona === P()
+    ? 'Revisá el resumen y las citas en el registro.'
+    : 'Cambió la persona seleccionada. Verificá el registro antes de autocompletar.'));
 }));
 
 // ---------- Análisis ----------
