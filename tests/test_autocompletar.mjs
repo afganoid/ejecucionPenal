@@ -221,6 +221,24 @@ test('detecta citas de otro registro al volver a subir el mismo documento sin no
   assert.equal(registroDeOtraPersona(personas, segunda, otroComputo), false);
 });
 
+test('una cita genérica compartida no bloquea dos registros con nombres distintos', () => {
+  const primera = nuevaPersona(), segunda = nuevaPersona(), personas = [primera, segunda];
+  const fuente = 'sentencia ficticia.pdf p. 1';
+  const pena = 'Pena de cuatro años de prisión.';
+  aplicarRegistro(primera, extraerRegistro([doc(fuente, 'Nombre: Ágata Ficticia\n' + pena)]));
+
+  const resultado = extraerRegistro([doc(fuente, 'Nombre: Bruno Ficticio\n' + pena)]);
+  assert.ok(resultado.evidencia['pena.anos']);
+  assert.equal(resultado.evidencia['pena.anos'], primera.evidencia['pena.anos']);
+  assert.equal(registroDeOtraPersona(personas, segunda, resultado), false);
+
+  const mismoNombre = extraerRegistro([doc('Otra sentencia ficticia.pdf', 'Nombre: AGATA FICTICIA')]);
+  assert.equal(registroDeOtraPersona(personas, segunda, mismoNombre), true);
+  assert.equal(registroDeOtraPersona(personas, segunda, extraerRegistro([doc(fuente, pena)])), true);
+  delete primera.datos.nombre;
+  assert.equal(registroDeOtraPersona(personas, segunda, resultado), true);
+});
+
 test('identifica a la persona en el dispositivo y no copia su pena a otro registro', () => {
   const dispositivos = [
     'Condenar a Bruno Ficticio a cinco años de prisión.',

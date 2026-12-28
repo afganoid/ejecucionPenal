@@ -84,10 +84,14 @@ export function crearFuentesPorPersona() {
 
 export function registroDeOtraPersona(personas, persona, resultado) {
   const citas = new Set(Object.values(resultado.evidencia));
-  const nombre = canon(String(resultado.datos.nombre || ''));
-  return personas.some(p => p !== persona &&
-    ((nombre && canon(String(p.datos.nombre || '')) === nombre) ||
-      Object.values(p.evidencia).some(cita => citas.has(cita))));
+  const normalizarNombre = valor => vacio(valor) ? '' : canon(String(valor));
+  const nombreExtraido = normalizarNombre(resultado.datos.nombre);
+  return personas.some(p => {
+    if (p === persona) return false;
+    const nombre = normalizarNombre(p.datos.nombre);
+    return nombreExtraido && nombre ? nombreExtraido === nombre
+      : Object.values(p.evidencia).some(cita => citas.has(cita));
+  });
 }
 
 export function extraerRegistro(fuentes) {
