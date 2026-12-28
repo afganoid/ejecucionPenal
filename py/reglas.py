@@ -244,10 +244,12 @@ def analizar(datos, fecha_control):
     for nombre, f in puntos:
         r = regimen_para(f, perpetua)
         fam_v = versiones_en("ley24660_56bis", f, f) if f else []
-        cat = None
+        cat = cp_f = None
         if f and delitos:
             cat = a_bool(combinar([evaluar(d, fam_v[0]) for d in delitos]))
-        r.update(art56bis=cat, lc_impedida=lc_imp)
+            cp_f = combinar([evaluar(d, versiones_en("cp14", f, f)[0]) for d in delitos])
+        lc_f = True if cp_f == "incluido" or reinc == "si" else False if cp_f == "no_incluido" and reinc == "no" else None
+        r.update(art56bis=cat, lc_impedida=lc_f)
         escenarios.append({"nombre": nombre, "fecha_referencia": FMT(f), "regimen": r})
 
     institutos = analisis_institutos(datos, catalogos, h0, h1, reinc, lc_imp)
