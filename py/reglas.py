@@ -380,7 +380,9 @@ def armar_entrada(datos, regimen, fecha_control):
          "regimen": {k: regimen.get(k) for k in ("nacional", "st_local", "la_meses", "lc_perpetua_anos", "art56bis", "lc_impedida") if k in regimen},
          "ingreso_prueba": datos.get("ingreso_prueba") or None, "estimulo_educativo": datos.get("estimulo_educativo")}
     modo = datos.get("creditos_modo", "no_surge")
-    if modo == "periodos":
+    if modo == "periodos" and not datos.get("creditos"):
+        e["creditos"] = None
+    elif modo == "periodos":
         e["creditos"] = [{"desde": c["desde"], "hasta": c["hasta"], "dias_reconocidos": int(c["dias_reconocidos"])} for c in datos.get("creditos", [])]
     elif modo == "global":
         e["creditos"] = []; e["credito_total_sin_fechas"] = int(datos.get("credito_global"))
@@ -390,7 +392,7 @@ def armar_entrada(datos, regimen, fecha_control):
         e["creditos"] = None
     imodo = datos.get("interrupciones_modo", "no_surge")
     e["interrupciones"] = ([{"desde": i["desde"], "hasta": i["hasta"]} for i in datos.get("interrupciones", [])]
-                           if imodo == "periodos" else [] if imodo == "continuidad_comprobada" else None)
+                           if imodo == "periodos" and datos.get("interrupciones") else [] if imodo == "continuidad_comprobada" else None)
     ant = datos.get("antecedente") or {}
     if ant.get("existe") == "si":
         e["antecedente"] = {"anos": int(ant.get("anos") or 0), "meses": int(ant.get("meses") or 0), "dias": int(ant.get("dias") or 0),
