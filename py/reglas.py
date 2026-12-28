@@ -279,13 +279,25 @@ def _serializar(catalogos):
 ETIQ = {"incluido": "Incluido", "no_incluido": "No incluido", "revisar": "Revisar", None: "No surge"}
 
 
+def norma_corta(nid):
+    m = re.search(r"Ley (\d+\.\d+)", nid)
+    return "L. " + m.group(1) if m and "según" in nid else "orig."
+
+
+def cita_corta(d):
+    t = ("" if d["ley"] == "CP" else "CA " if d["ley"] == "CA" else "L. " + d["ley"] + " ") + "art. " + d["art"]
+    if d["inc"]: t += " inc. " + d["inc"]
+    if d["parr"]: t += " párr. " + d["parr"]
+    return t
+
+
 def _texto_catalogo(c):
     if not c.get("filas"): return "No surge"
     partes = []
     for f in c["filas"]:
-        normas = "; ".join(dict.fromkeys(ev["norma"] for ev in f["al_hecho"]))
-        partes.append(cita_delito(f["delito"]) + ": " + ETIQ[f["resultado"]] + " (" + normas + ")")
-    return " | ".join(partes)
+        normas = "/".join(dict.fromkeys(norma_corta(ev["norma"]) for ev in f["al_hecho"]))
+        partes.append(cita_corta(f["delito"]) + ": " + ETIQ[f["resultado"]] + " (" + normas + ")")
+    return "; ".join(partes)
 
 
 def analisis_institutos(datos, cat, h0, h1, reinc, lc_imp):

@@ -1,6 +1,9 @@
 """Ficha preliminar, auditoría final y renderizado Word sobre una copia de Formulario_ingreso.docx."""
 import io
+from copy import deepcopy
 from docx import Document
+from docx.oxml.ns import qn
+from docx.shared import Pt, RGBColor
 
 KEYS = ['regimen_abierto_local', 'st_local', 'la_previa_lc', 'lc', 'la_agotamiento', 'regimen_preparatorio']
 LABELS = ['Régimen abierto', 'Salidas transitorias', 'Libertad asistida previa a la libertad condicional',
@@ -146,8 +149,9 @@ def auditar(d, datos=None, calculo=None, estado_normativa=None, constancia=""):
     res = (calculo or {}).get('resultado', {})
     if res.get('estado') == 'revision_requerida': errores.append("Cálculo no automatizable: " + res.get('motivo', ''))
     if res.get('control_computo') == 'revisar': adv.append("Cómputo divergente respecto del judicial: revisar.")
-    total = sum(len(v) for v in d.get('campos', {}).values()) + sum(len(x) for v in d.get('institutos', {}).values() for x in (v.get('catalogo', ''), v.get('fecha', ''), v.get('ley_obstaculo', '')))
-    if total > 3600: adv.append("Texto extenso (%d caracteres): verificar que la ficha entre en una carilla." % total)
+    total = caracteres(d)
+    if total > 4500: adv.append("Texto muy extenso (%d caracteres): probable exceso de una carilla; abreviar sin perder datos." % total)
+    elif total > 2600: adv.append("Texto extenso (%d caracteres): se reduce la letra; verificar legibilidad en una carilla." % total)
     if not estado_normativa or not estado_normativa.get('consultado'):
         adv.append("Sin constancia del monitor normativo oficial: actualización no certificada (ficha pendiente).")
     else:
@@ -159,16 +163,54 @@ def auditar(d, datos=None, calculo=None, estado_normativa=None, constancia=""):
     return {"errores": errores, "advertencias": adv, "ok": not errores}
 
 
-def _replace_para(p, txt):
-    if p.runs:
-        p.runs[0].text = txt
-        for r in p.runs[1:]: r.text = ''
-    else: p.add_run(txt)
+def _limpiar(p):
+    """Vacía el párrafo (incluidas casillas y controles de contenido) y devuelve el formato del primer run."""
+    primero = p._p.find('.//' + qn('w:r'))
+    rpr = deepcopy(primero.find(qn('w:rPr'))) if primero is not None and primero.find(qn('w:rPr')) is not None else None
+    for hijo in list(p._p):
+        if hijo.tag != qn('w:pPr'): p._p.remove(hijo)
+    return rpr
 
 
-def _replace_cell(c, txt):
-    _replace_para(c.paragraphs[0], txt)
-    for p in c.paragraphs[1:]: _replace_para(p, '')
+def _run(p, txt, rpr, tam, negrita=None):
+    r = p.add_run(txt)
+    if rpr is not None: r._r.insert(0, deepcopy(rpr))
+    r.font.size = Pt(tam)
+    r.font.color.rgb = RGBColor(0, 0, 0)
+    if negrita is not None:
+        r.font.bold = negrita
+        r.font.underline = False if not negrita else r.font.underline
+    return r
+
+
+def _replace_para(p, txt, tam=10, etiqueta=None):
+    rpr = _limpiar(p)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(1)
+    if etiqueta:
+        _run(p, etiqueta + ': ', rpr, tam, True)
+        _run(p, txt, rpr, tam, False)
+    else:
+        _run(p, txt, rpr, tam)
+
+
+def _replace_cell(c, txt, tam=8.5):
+    _replace_para(c.paragraphs[0], txt, tam)
+    for p in list(c.paragraphs[1:]): p._p.getparent().remove(p._p)
+    c.paragraphs[0].paragraph_format.space_after = Pt(0)
+
+
+def caracteres(d):
+    return (sum(len(v) for v in d.get('campos', {}).values()) + len(d.get('campos', {}).get('calificacion', '')) +
+            sum(len(x) for v in d.get('institutos', {}).values() for x in (v.get('catalogo', ''), v.get('fecha', ''), v.get('ley_obstaculo', ''))))
+
+
+def tamanos(d):
+    """Tamaños de letra (cuerpo, cuadro, fechas) para conservar una carilla según la extensión."""
+    n = caracteres(d)
+    if n <= 2600: return 10, 8.5, 9.5
+    if n <= 3600: return 9, 7.5, 8.5
+    return 8.5, 7, 8
 
 
 def render(d, plantilla, hoy):
@@ -176,15 +218,18 @@ def render(d, plantilla, hoy):
     a = auditar(d, estado_normativa={"consultado": True}, constancia="-")
     if a['errores']: raise ValueError("; ".join(a['errores']))
     doc = Document(io.BytesIO(plantilla) if isinstance(plantilla, (bytes, bytearray)) else plantilla)
+    cuerpo, tabla, fecha = tamanos(d)
     for i, (k, label) in enumerate(zip(FIELDS, HEADERS)):
-        _replace_para(doc.paragraphs[i], label + ": " + d['campos'][k])
-    _replace_para(doc.paragraphs[20], 'Pedidos y fechas | Ley penal más benigna (art. 2 CP) — control al ' + hoy)
+        _replace_para(doc.paragraphs[i], d['campos'][k], cuerpo, etiqueta=label)
+    _replace_para(doc.paragraphs[19], '', 4)
+    _replace_para(doc.paragraphs[20], 'Pedidos y fechas | Ley penal más benigna (art. 2 CP) — control al ' + hoy, 10)
+    _replace_para(doc.paragraphs[21], '', 2)
     t = doc.tables[0]
-    _replace_cell(t.cell(0, 0), 'Instituto y vigencias\nFecha del hecho: ' + d['fecha_hecho'])
-    _replace_cell(t.cell(0, 1), 'Control por beneficio\nDelito de condena: ' + d['campos']['calificacion'])
+    _replace_cell(t.cell(0, 0), 'Instituto y vigencias\nFecha del hecho: ' + d['fecha_hecho'], tabla)
+    _replace_cell(t.cell(0, 1), 'Control por beneficio\nDelito de condena: ' + d['campos']['calificacion'], tabla)
     for i, k in enumerate(KEYS, 1):
         v = d['institutos'][k]
-        original = t.cell(i, 0).text
-        _replace_cell(t.cell(i, 0), ('☒ ' if v['pedido'] else '☐ ') + original.strip())
-        for j, key in enumerate(('catalogo', 'fecha', 'ley_obstaculo'), 1): _replace_cell(t.cell(i, j), v[key])
+        lineas = [x.strip() for x in t.cell(i, 0).text.split('\n') if x.strip()]
+        _replace_cell(t.cell(i, 0), ('☒ ' if v['pedido'] else '☐ ') + '\n'.join(lineas), tabla)
+        for j, key in enumerate(('catalogo', 'fecha', 'ley_obstaculo'), 1): _replace_cell(t.cell(i, j), v[key], fecha if key == 'fecha' else tabla)
     b = io.BytesIO(); doc.save(b); return b.getvalue()
