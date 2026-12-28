@@ -1,4 +1,194 @@
 {
-  "consultado": null,
-  "fuentes": []
+  "consultado": "27/12/2026 21:37",
+  "nota": "Detecta cambios de texto en fuentes oficiales; no evalúa pertinencia ni vigencia.",
+  "fuentes": [
+    {
+      "nombre": "CP actualizado",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "3f5021fb06c562a809bd0430af273d055a00d99db6f24e11416ffcef10fc1330",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 250843
+    },
+    {
+      "nombre": "Ley 24.660 actualizada",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24660-37872/actualizacion",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "17d87f004e5248fedf2bcc524067fd2c89e46101c511b15dbc6ac2c45112c24a",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 122875
+    },
+    {
+      "nombre": "Ley 12.256 actualizada",
+      "url": "https://normas.gba.gob.ar/documentos/7zdkRhM6.html",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "1b4b82220884116b9779a89cb72d3d5b1136b89df42c87dd47fea051ff8c920a",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 231356
+    },
+    {
+      "nombre": "Ley 25.892",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25892-2004-95268/texto",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "4d3f9e3da96527adaf571f8d1f0dfdf89ce5dfe55c79a0e58a24b97d581c00a6",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 3592
+    },
+    {
+      "nombre": "Ley 25.948",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25948-100947/texto",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "b33c27f030afef73500ff01689bec7df0a36785b837ab91c5fda58623bd3732d",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 3670
+    },
+    {
+      "nombre": "Ley 26.813",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26813-207403",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "a5b8c230a5c85342ed8f7007ba6a8db8eec77976c0f03e9d2f39d57d081a63c4",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 975
+    },
+    {
+      "nombre": "Ley 27.375",
+      "url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/168141/20170728",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "19e1509ffa0adb5663d92ea7bbd084ae1f8668626989e934089058da4f247d37",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 49228
+    },
+    {
+      "nombre": "Ley 27.785",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27785-2025-410382/texto",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": null,
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "fallo: HTTPError HTTP Error 502: Bad Gateway"
+    },
+    {
+      "nombre": "Ley 12.543",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2000/12543/4318",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "5f69ff1f22c52c981a2a507fba0ac9266b9bcc8c19b969659d23bf18cb004b71",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 1037
+    },
+    {
+      "nombre": "Ley 13.177",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2004/13177/3683",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "6e41cb88aa8fdb607943227d3f1ab1d49bae1359ee7fd02fe50fab57c0244b32",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 1071
+    },
+    {
+      "nombre": "Ley 14.296",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2011/14296/11510",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "029d21cd64ab9feefe22a4a16f70f3000899ddd00075dc7113c2b5dab220f90a",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 1591
+    },
+    {
+      "nombre": "Ley 15.232",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2021/15232/223793",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": "947e681f268666ad09a3e64345af625e519ad1eaddf50e63a7a24e5cd9371d5c",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 2248
+    },
+    {
+      "nombre": "Ley 27.801",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27801-423722/texto",
+      "tipo": "texto",
+      "consultado": "27/12/2026 21:37",
+      "huella": null,
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "fallo: HTTPError HTTP Error 502: Bad Gateway"
+    },
+    {
+      "nombre": "BO Nación",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "tipo": "portal",
+      "consultado": "27/12/2026 21:37",
+      "huella": "fc2acda34b123ab51cbf49320abae014287fc10564242b00f4480090a4a75936",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 2439
+    },
+    {
+      "nombre": "BO Provincia",
+      "url": "https://boletinoficial.gba.gob.ar/",
+      "tipo": "portal",
+      "consultado": "27/12/2026 21:37",
+      "huella": "e2c2ae34fd2edff98ff959a62139d0c8078ad594db0ebe69e75634c4a7c077ca",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 1273
+    },
+    {
+      "nombre": "Normas GBA",
+      "url": "https://normas.gba.gob.ar/",
+      "tipo": "portal",
+      "consultado": "27/12/2026 21:37",
+      "huella": "e38968b0fdeb8ba07f5733f25dc48afb45a09f006444fd595fa0e02c4db694ee",
+      "ultimo_cambio": null,
+      "cambio": false,
+      "estado": "ok",
+      "http": 200,
+      "caracteres": 2347
+    }
+  ]
 }
