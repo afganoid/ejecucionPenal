@@ -111,11 +111,11 @@ document.addEventListener('input', e => {
   if (el.dataset.fi) { const [k, c] = el.dataset.fi.split('.'); P().ficha.institutos[k][c] = el.type === 'checkbox' ? el.checked : el.value; regenerarPedidos(); }
   if (el.id === 'ficha-hecho') P().ficha.fecha_hecho = el.value;
   if (el.id === 'ficha-alertas') P().ficha.alertas = el.value.split('\n').filter(x => x.trim());
-  if (el.dataset.reg) { const [i, k] = el.dataset.reg.split('.'); const v = el.value; P().analisis.escenarios[+i].regimen[k] = v === '' ? null : v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? +v : v; P().calculos = null; pintarCalculos(); }
+  if (el.dataset.reg) { const [i, k] = el.dataset.reg.split('.'); const v = el.value; P().analisis.escenarios[+i].regimen[k] = v === '' ? null : v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? +v : v; P().calculos = null; P().ficha = null; P().auditoria = null; pintarCalculos(); pintarFicha(); pintarAuditoria(); }
   if (el.dataset.k === 'constancia' || el.dataset.fc || el.dataset.fi) { P().auditoria = null; pintarAuditoria(); }
 });
 document.addEventListener('change', e => { if (e.target.matches('select[data-k], select[data-reg], input[type=checkbox][data-fi]')) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
-function invalidar() { const p = P(); if (p.analisis || p.calculos) { p.analisis = null; p.calculos = null; pintarAnalisis(); pintarCalculos(); } }
+function invalidar() { const p = P(); if (p.analisis || p.calculos || p.ficha) { p.analisis = null; p.calculos = null; p.ficha = null; p.auditoria = null; pintarAnalisis(); pintarCalculos(); pintarFicha(); pintarAuditoria(); } }
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
