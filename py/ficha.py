@@ -39,6 +39,8 @@ def fecha_texto(k, inst, calc_inst):
         if 'provisional' in est: cal = ' (provisional: fracción no entera)'
         elif 'escenario' in est: cal = ' (escenario por divergencia)'
         elif 'impedimento' in est or inst.get('excluido') is True: cal = ' (teórica)'
+        elif k == 'la_previa_lc' and 'provisional' in calc_inst.get('lc', {}).get('estado', ''): cal = ' (provisional: deriva de LC con fracción no entera)'
+        if c.get('advertencia'): cal += ' (referencia: ' + c['advertencia'].rstrip('.') + ')'
         t = f + cal
         if k == 'st_local':
             n = calc_inst.get('st_nacional', {})
@@ -53,7 +55,7 @@ def fecha_texto(k, inst, calc_inst):
 
 def definitiva(texto):
     t = texto.lower()
-    return not any(x in t for x in ('no corresponde', 'no surge', 'teórica', 'provisional', 'revisión', 'escenario'))
+    return not any(x in t for x in ('no corresponde', 'no surge', 'teórica', 'provisional', 'revisión', 'escenario', 'referencia'))
 
 
 def preparar(datos, analisis, calculo):
