@@ -348,12 +348,15 @@ def analisis_institutos(datos, cat, h0, h1, reinc, lc_imp):
     fila("lc", "CP-14: " + _texto_catalogo(cp14), "CP arts. 13, 14, 15 y 50", "; ".join(o) or None, lc_imp, cp14.get("mas_benigna"))
     # 5. LA previa al agotamiento
     antes17 = h1 is not None and h1 < VIGENCIAS["N-27.375"]
-    o = [x for x in ["art. 56 bis Ley 24.660" if rn == "incluido" else "", "art. 100 Ley 12.256" if rp == "incluido" else ""] if x]
+    o = [x for x in ["art. 56 bis Ley 24.660" if rn == "incluido" else "", ("art. 100 Ley 12.256" if antes17 else "vía local excluida por art. 100 Ley 12.256") if rp == "incluido" else ""] if x]
+    if antes17:
+        excl_la = True if (rn == "incluido" and rp == "incluido") else False if (rn == "no_incluido" and rp == "no_incluido") else None
+    else:
+        excl_la = a_bool(rn)
     fila("la_agotamiento", "Nac.: " + _texto_catalogo(nac) + " · Prov.: " + _texto_catalogo(prov),
          ("Ley 24.660 art. 54 histórico (6 meses) y Ley 12.256 arts. 100, 104, 105 (criterio de defensa)" if antes17 else
           "Ley 24.660 arts. 54 y 229 (3 meses); Ley 12.256 arts. 100, 104, 105") + ". Reincidencia sola no excluye LA nacional",
-         "; ".join(o) or None, True if (rn == "incluido" and rp == "incluido") else False if (rn == "no_incluido" and rp == "no_incluido") else None,
-         nac.get("mas_benigna"))
+         "; ".join(o) or None, excl_la, nac.get("mas_benigna"))
     # 6. Régimen preparatorio
     if fecha_ok and h1 < VIGENCIAS["N-27.375"]:
         fila("regimen_preparatorio", "No corresponde", "Ley 24.660 arts. 56 bis y 56 quáter (Ley 27.375)",
