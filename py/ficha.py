@@ -1,5 +1,7 @@
 """Ficha preliminar, auditoría final y renderizado Word sobre una copia de Formulario_ingreso.docx."""
 import io
+import re
+from datetime import datetime
 from copy import deepcopy
 from docx import Document
 from docx.oxml.ns import qn
@@ -51,6 +53,15 @@ def fecha_texto(k, inst, calc_inst):
     if est.startswith('no_corresponde') or est.startswith('regimen_no_previsto'): return "No corresponde"
     if est.startswith('revision'): return "Revisión jurídica (" + est.replace('_', ' ') + ")"
     return "No surge"
+
+
+def fecha_valida(texto):
+    m = re.match(r'\s*(\d{2}/\d{2}/\d{4})\b', texto or '')
+    if not m: return False
+    try:
+        datetime.strptime(m.group(1), '%d/%m/%Y'); return True
+    except ValueError:
+        return False
 
 
 def definitiva(texto):
@@ -144,6 +155,8 @@ def auditar(d, datos=None, calculo=None, estado_normativa=None, constancia=""):
             if not str(v.get(x, '')).strip(): errores.append(label + ": columna vacía (" + x + ").")
         if v.get('pedido') and not (definitiva(v.get('fecha', '')) or v.get('fecha', '').startswith(VALIDAS_SIN_FECHA)):
             errores.append(label + ": se pide con fecha no definitiva (" + v.get('fecha', '') + ").")
+        elif v.get('pedido') and not v.get('fecha', '').startswith(VALIDAS_SIN_FECHA) and not fecha_valida(v.get('fecha', '')):
+            errores.append(label + ": se pide sin fecha válida DD/MM/AAAA (" + v.get('fecha', '') + ").")
     if d.get('campos') and d.get('institutos') and set(d['institutos']) == set(KEYS) and d['campos'].get('pedidos') != pedidos_texto(d):
         errores.append("Encabezado de pedidos no coincide con el cuadro: regenerar pedidos.")
     if datos is not None and d.get('fecha_hecho') != (datos.get('hecho_desde') or 'No surge'):
