@@ -123,7 +123,7 @@ test('la aplicación conserva valores manuales, incluidos false y cero, y no ree
   assert.equal(persona.evidencia.nacimiento, 'Certificación manual ficticia');
   assert.equal(persona.datos.pena.anos, 0);
   assert.equal(persona.datos.pena.accesoria_art52, false);
-  assert.equal(persona.datos.pena.meses, 2);
+  assert.equal(persona.datos.pena.meses, null);
   assert.equal(persona.datos.reincidencia_declarada, 'si');
   assert.deepEqual(persona.datos.delitos, [{ ley: 'CP', art: '123' }]);
   assert.deepEqual(persona.datos.creditos, []);
@@ -133,6 +133,39 @@ test('la aplicación conserva valores manuales, incluidos false y cero, y no ree
   assert.deepEqual(persona.datos.pena, resultado.datos.pena);
   assert.deepEqual(persona.datos.delitos, resultado.datos.delitos);
   assert.deepEqual(persona.datos.creditos, resultado.datos.creditos);
+});
+
+test('no mezcla una duración cargada con componentes documentados de la pena o del antecedente', () => {
+  const resultado = extraerRegistro([
+    doc('Sentencia ficticia.txt', 'Pena: cinco años y seis meses de prisión.\nAccesoria art. 52: Sí.'),
+    doc('Antecedentes ficticios.txt', 'Pena anterior: dos años, diez meses y tres días de reclusión.'),
+  ]);
+  const persona = nuevaPersona();
+  persona.datos.pena = { anos: 3 };
+  persona.datos.antecedente = { meses: 0 };
+  persona.evidencia['pena.anos'] = 'Constancia manual ficticia';
+  const { aplicados, omitidos, advertencias } = aplicarRegistro(persona, resultado);
+  assert.deepEqual(persona.datos.pena, { anos: 3, accesoria_art52: true });
+  assert.equal(persona.datos.antecedente.meses, 0);
+  assert.equal(persona.datos.antecedente.anos, undefined);
+  assert.equal(persona.datos.antecedente.dias, undefined);
+  assert.equal(persona.evidencia['pena.anos'], 'Constancia manual ficticia');
+  assert.equal(persona.evidencia['pena.meses'], undefined);
+  assert.equal(persona.evidencia['antecedente.anos'], undefined);
+  assert.ok(aplicados.includes('pena.accesoria_art52'));
+  assert.ok(omitidos.includes('pena.tipo') && omitidos.includes('pena.meses') && omitidos.includes('antecedente.dias'));
+  assert.match(advertencias[0], /duración de la pena cargada no coincide/);
+  assert.match(advertencias[1], /duración de la pena del antecedente cargada no coincide/);
+
+  const coincidente = nuevaPersona();
+  coincidente.datos.pena.anos = 5;
+  assert.deepEqual(aplicarRegistro(coincidente, resultado).advertencias, []);
+  assert.equal(coincidente.datos.pena.meses, undefined);
+  assert.equal(coincidente.datos.antecedente.meses, 10);
+
+  aplicarRegistro(persona, resultado, { sobrescribir: true });
+  assert.deepEqual(persona.datos.pena, resultado.datos.pena);
+  assert.deepEqual(persona.datos.antecedente, resultado.datos.antecedente);
 });
 
 test('advierte fechas contrapuestas y lotes de varias personas sin copiar datos dudosos', () => {

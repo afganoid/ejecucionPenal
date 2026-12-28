@@ -266,6 +266,24 @@ export function aplicarRegistro(persona, resultado, { sobrescribir = false } = {
     advertencias.push('El nombre extraído no coincide con la persona del registro. Verificá la identidad y los documentos antes de copiar datos.');
     return { aplicados, omitidos: Object.keys(resultado.evidencia), advertencias };
   }
+  const duracionOmitida = new Set();
+  if (!sobrescribir) {
+    for (const [grupo, campos, etiqueta] of [
+      ['pena', ['tipo', 'anos', 'meses', 'dias'], 'la pena'],
+      ['antecedente', ['anos', 'meses', 'dias'], 'la pena del antecedente'],
+    ]) {
+      const claves = campos.map(campo => grupo + '.' + campo);
+      const extraidas = claves.filter(k => Object.hasOwn(resultado.evidencia, k));
+      if (!extraidas.length || claves.every(k => vacio(porRuta(datos, k)))) continue;
+      extraidas.forEach(k => duracionOmitida.add(k));
+      const contradicePerpetua = grupo === 'pena' &&
+        ((resultado.datos.pena.tipo === 'perpetua' && campos.slice(1).some(k => datos.pena?.[k] > 0)) ||
+         (datos.pena?.tipo === 'perpetua' && campos.slice(1).some(k => resultado.datos.pena[k] > 0)));
+      if (contradicePerpetua || extraidas.some(k => !vacio(porRuta(datos, k)) && porRuta(datos, k) !== porRuta(resultado.datos, k))) {
+        advertencias.push(`La duración de ${etiqueta} cargada no coincide con la documentada. No se mezclaron sus componentes.`);
+      }
+    }
+  }
   for (const k of Object.keys(resultado.datos)) {
     const v = resultado.datos[k], actual = datos[k];
     if (!Array.isArray(v)) continue;
@@ -284,7 +302,7 @@ export function aplicarRegistro(persona, resultado, { sobrescribir = false } = {
     if (/\.\d+\./.test(k)) continue;
     const v = porRuta(resultado.datos, k);
     const actual = porRuta(datos, k);
-    if (!sobrescribir && (!vacio(actual) ||
+    if (!sobrescribir && (duracionOmitida.has(k) || !vacio(actual) ||
       (k === 'credito_global' && !vacio(datos.creditos_modo) && datos.creditos_modo !== 'global') ||
       (k === 'creditos_modo' && ((v !== 'periodos' && datos.creditos?.length) || (v !== 'global' && !vacio(datos.credito_global)))) ||
       (k === 'interrupciones_modo' && v !== 'periodos' && datos.interrupciones?.length))) {
