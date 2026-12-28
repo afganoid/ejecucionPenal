@@ -264,6 +264,17 @@ test('el dispositivo conserva «Apellido, Nombre» y distingue las cláusulas de
   }
 });
 
+test('solo interpreta como nombres de pila las palabras que empiezan con mayúscula tras la coma', () => {
+  for (const clausula of ['mayor de edad', 'Mayor de edad', 'soltero', 'argentino', 'domiciliado']) {
+    const fuente = doc('Sentencia ficticia.txt', `Condenar a Pérez García, ${clausula}, a la pena de cinco años de prisión.`);
+    assert.equal(extraerRegistro([fuente]).datos.nombre, 'Pérez García', clausula);
+  }
+  const fuentes = [doc('Sentencia ficticia.txt', 'imponer a Pérez García, Ángel José la pena de cinco años de prisión.')];
+  const resultado = extraerRegistro(fuentes);
+  assert.equal(resultado.datos.nombre, 'Pérez García, Ángel José');
+  comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
+});
+
 test('lee identidad y fechas de una tabla extraída de Word', () => {
   const fuentes = [doc('Sentencia ficticia.docx', 'Apellido y nombre | Persona Inventada\nFecha de nacimiento | 1.1.1990 | Fecha de sentencia | 14/12/2025', 'docx')];
   const { datos, evidencia } = extraerRegistro(fuentes);

@@ -137,7 +137,11 @@ export function extraerRegistro(fuentes) {
     const palabrasNombre = String.raw`(?:[ \t]+${palabraNombre})`;
     const clausula = String.raw`(?:d\.?[ \t]*n\.?[ \t]*i|documento|argentin[oa]|nacid[oa]|alias|titular|de|con|sin|en|identificad[oa]|domiciliad[oa]|hij[oa]|quien)\b`;
     const invertido = String.raw`${palabraNombre}${palabrasNombre}{0,9}?[ \t]*,[ \t]*(?!${clausula})${palabraNombre}${palabrasNombre}{0,9}?`;
-    extraer('nombre', String.raw`(?:condenar|imponer)\s+a\s+(${invertido}|${palabraNombre}${palabrasNombre}{1,9}?)(?=[ \t]*[,.;]|\s+${continuacion})`, m => literal(m, m[1]), actual);
+    extraer('nombre', String.raw`(?:condenar|imponer)\s+a\s+(${invertido}|${palabraNombre}${palabrasNombre}{1,9}?)(?=[ \t]*[,.;]|\s+${continuacion})`, m => {
+      const candidato = literal(m, m[1]);
+      const [apellido, nombres] = candidato.split(',');
+      return nombres && !nombres.trim().split(/[ \t]+/).every(p => /^\p{Lu}/u.test(p)) ? apellido.trim() : candidato;
+    }, actual);
     const fechaCampo = (k, etiqueta, parte = actual) => extraer(k, String.raw`(?:${etiqueta})\s*[:|]?\s*(${fecha})\b`, m => fechaValida(m[1]), parte);
     for (const [k, etiqueta] of fechasActuales) fechaCampo(k, etiqueta);
     // El nacimiento también puede estar identificado en el informe de antecedentes.
