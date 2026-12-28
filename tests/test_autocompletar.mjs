@@ -94,6 +94,22 @@ Se solicitó el ingreso al período de prueba el 01/01/2026.`)]);
   }
 });
 
+test('los calificadores de desconocimiento no convierten «no» en una respuesta negativa', () => {
+  const etiquetas = ['Accesoria art. 52', 'Unificación', 'Estímulo educativo', 'Reincidencia declarada',
+    'Antecedentes\nCondena anterior', 'Cumplimiento previo', 'Dos o más condenas privativas'];
+  for (const valor of ['no se informa', 'no surge', 'no consta', 'no obra', 'no informado', 'no acreditado',
+    'no surge de las actuaciones', 'sin datos', 'se desconoce', 'no, se desconoce']) {
+    const resultado = extraerRegistro([doc('Informe ficticio.txt', etiquetas.map(k => k + ': ' + valor + '.').join('\n'))]);
+    assert.deepEqual(resultado.datos, {}, valor);
+    assert.deepEqual(resultado.evidencia, {}, valor);
+  }
+  const fuentes = [doc('Informe ficticio.txt', etiquetas.map(k => k + ': No.').join('\n'))];
+  const resultado = extraerRegistro(fuentes);
+  assert.deepEqual(resultado.datos, { pena: { accesoria_art52: false, unificacion: false }, estimulo_educativo: false,
+    reincidencia_declarada: 'no', antecedente: { existe: 'no', cumplimiento_previo: 'no', dos_condenas: 'no' } });
+  comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
+});
+
 test('la aplicación conserva valores manuales, incluidos false y cero, y no reemplaza delitos reales', () => {
   const persona = nuevaPersona(), resultado = extraerRegistro([sentencia, computo]);
   persona.datos.nombre = 'Ejemplo, Alma Imaginaria';

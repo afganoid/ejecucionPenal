@@ -9,6 +9,8 @@ const fecha = String.raw`(?:\d{1,2}[/.-]\d{1,2}[/.-]\d{4}|(?:\d{1,2}|primero)\s+
 const rango = String.raw`(?:desde|del|de)\s+(${fecha})\s+(?:hasta(?:\s+el)?|al|a)\s+(\b${fecha})\b`;
 const prefijo = String.raw`(?:^|[;.!?]\s+|[\n|])\s*`;
 const separador = String.raw`\s*[:|]\s*`;
+const finRespuesta = String.raw`(?=[ \t]*(?:[.;!?\n|]|$))`;
+const noExplicito = 'no' + finRespuesta;
 const vacio = v => v == null || v === 'no_surge' || (typeof v === 'string' && !v.trim());
 const porRuta = (o, k) => k.split('.').reduce((p, q) => p?.[q], o);
 function guardar(o, k, valor) {
@@ -162,23 +164,23 @@ export function extraerRegistro(fuentes) {
     };
     opciones('pena.accesoria_art52', [
       ['(?:con (?:la )?|(?:se impone|imponer) (?:la )?)accesoria (?:del )?art(?:iculo|\\.)\\s*52|accesoria (?:del )?art(?:iculo|\\.)\\s*52\\s*:\\s*si', true],
-      ['sin (?:la )?accesoria (?:del )?art(?:iculo|\\.)\\s*52|accesoria (?:del )?art(?:iculo|\\.)\\s*52\\s*:\\s*no', false],
+      [String.raw`sin (?:la )?accesoria (?:del )?art(?:iculo|\.)\s*52|accesoria (?:del )?art(?:iculo|\.)\s*52\s*:\s*${noExplicito}`, false],
     ]);
-    opciones('pena.unificacion', [['unificacion\\s*:\\s*si|unificacion de (?:penas|condenas)', true], ['unificacion\\s*:\\s*no|sin unificacion', false]]);
+    opciones('pena.unificacion', [['unificacion\\s*:\\s*si|unificacion de (?:penas|condenas)', true], [String.raw`unificacion\s*:\s*${noExplicito}|sin unificacion`, false]]);
     opciones('pena.unificacion_tipo', [['unificacion de penas', 'unificación de penas'],
       ['unificacion de condenas[^;\\n]{0,90}?suma aritmetica', 'unificación de condenas, suma aritmética art. 58 CP']]);
     extraer('otras_causas', 'otras causas(?: o detenciones)?\\s*:[ \\t]*([^\\n;]+)', m => literal(m, m[1]), actual);
     opciones('estimulo_educativo', [['estimulo educativo\\s*:\\s*(?:si|concedido)|se concede (?:el )?estimulo educativo', true],
-      ['estimulo educativo\\s*:\\s*(?:no|denegado)|se deniega (?:el )?estimulo educativo', false]]);
+      [String.raw`estimulo educativo\s*:\s*(?:${noExplicito}|denegado)|se deniega (?:el )?estimulo educativo`, false]]);
     opciones('reincidencia_declarada', [['reincidencia declarada\\s*:\\s*si|se declara (?:la )?reincidencia|declarar(?:lo|la)? reincidente', 'si'],
-      ['reincidencia declarada\\s*:\\s*no|no se declara (?:la )?reincidencia', 'no']]);
+      [String.raw`reincidencia declarada\s*:\s*${noExplicito}|no se declara (?:la )?reincidencia`, 'no']]);
     opciones('antecedente.existe', [['(?:ultima )?condena(?: anterior)?\\s*:\\s*si', 'si'],
-      ['sin (?:condenas anteriores|antecedentes penales)|(?:ultima )?condena(?: anterior)?\\s*:\\s*no', 'no']], anterior);
+      [String.raw`sin (?:condenas anteriores|antecedentes penales)|(?:ultima )?condena(?: anterior)?\s*:\s*${noExplicito}`, 'no']], anterior);
     opciones('antecedente.cumplimiento_previo', [['cumplimiento previo(?: al nuevo hecho)?\\s*:\\s*total', 'total'],
       ['cumplimiento previo(?: al nuevo hecho)?\\s*:\\s*parcial', 'parcial'],
-      ['cumplimiento previo(?: al nuevo hecho)?\\s*:\\s*(?:no|ninguno)', 'no']], anterior);
+      [String.raw`cumplimiento previo(?: al nuevo hecho)?\s*:\s*(?:no|ninguno)${finRespuesta}`, 'no']], anterior);
     opciones('antecedente.dos_condenas', [['dos o mas condenas privativas(?: de (?:la )?libertad)?\\s*:\\s*si', 'si'],
-      ['dos o mas condenas privativas(?: de (?:la )?libertad)?\\s*:\\s*no', 'no']], anterior);
+      [String.raw`dos o mas condenas privativas(?: de (?:la )?libertad)?\s*:\s*${noExplicito}`, 'no']], anterior);
 
     extraer((_, cita, m) => {
       const [, descripcion, art, inc, p1, p2, norma] = m;
