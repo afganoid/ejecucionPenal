@@ -1,0 +1,85 @@
+{
+  "descripcion": "Fuentes oficiales de la matriz (base 17/12/2026). El monitor solo consulta estas URLs; nunca datos personales.",
+  "fuentes": [
+    {
+      "nombre": "CP actualizado",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 24.660 actualizada",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24660-37872/actualizacion",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 12.256 actualizada",
+      "url": "https://normas.gba.gob.ar/documentos/7zdkRhM6.html",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 25.892",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25892-2004-95268/texto",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 25.948",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25948-100947/texto",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 26.813",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26813-207403",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 27.375",
+      "url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/168141/20170728",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 27.785",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27785-2025-410382/texto",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 12.543",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2000/12543/4318",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 13.177",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2004/13177/3683",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 14.296",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2011/14296/11510",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 15.232",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/2021/15232/223793",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Ley 27.801",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27801-423722/texto",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "BO Nación",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "tipo": "portal"
+    },
+    {
+      "nombre": "BO Provincia",
+      "url": "https://boletinoficial.gba.gob.ar/",
+      "tipo": "portal"
+    },
+    {
+      "nombre": "Normas GBA",
+      "url": "https://normas.gba.gob.ar/",
+      "tipo": "portal"
+    }
+  ]
+}

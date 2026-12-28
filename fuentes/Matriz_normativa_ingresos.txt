@@ -1,0 +1,121 @@
+MATRIZ NORMATIVA OPERATIVA — INGRESOS EN EJECUCIÓN PENAL
+Defensa pública de la provincia de Buenos Aires | Base de consulta: 17/12/2026 | Versión 1
+
+FINALIDAD Y USO
+Índice de decisión reutilizable, no dictamen ni sustituto de la ley. Leer junto con el Prompt_control_de_ingresos_actualizado.txt y el formulario maestro. Las reglas de la defensa se identifican como tales. Consultar una sola vez por ingreso los textos actualizados y novedades en fuentes oficiales nacionales y bonaerenses; verificar texto, vigencia y pertinencia de cada referencia utilizada. Si cambia una norma, actualizar solo la fila afectada y advertirlo. No utilizar la fecha de sentencia en lugar de la del hecho para el análisis temporal. Si no hay fecha precisa, conservar el intervalo; si cruza una reforma, evaluar ambas hipótesis. Comparar regímenes completos aplicables, sin construir una tercera ley por combinación selectiva. No inventar jurisprudencia. La matriz sistematiza la normativa principal; no cierra el universo de reformas, disposiciones especiales ni cuestiones constitucionales.
+
+1. ÍNDICE CRONOLÓGICO DE VERSIONES
+Formato: ID | publicación BO | comienzo de vigencia de referencia | materia
+N-25.892 | 26/05/2004 | 04/06/2004* | CP arts. 13-15: cambia LC perpetua y catálogo.
+N-25.948 | 12/11/2004 | 21/11/2004* | Ley 24.660, art. 56 bis: primer catálogo restrictivo nacional del período de prueba y LA.
+P-12.543 | 14/12/2000 | 23/12/2000* | Ley 12.256, art. 100: catálogo provincial histórico; art. 146 reformado.
+P-13.177 | 20/04/2004 | 29/04/2004* | Amplía catálogo del art. 100; alcanza ingreso al régimen abierto.
+P-14.296 | 08/09/2011 | 17/09/2011* | Arts. 100, 104, 105, 147: reforma provincial sustancial; cambia alcance y catálogo.
+N-26.813 | 16/01/2013 | 25/01/2013* | Ley 24.660: ST y LA mantienen plazos; incorpora intervenciones especializadas.
+N-27.375 | 28/07/2017 | 06/08/2017* | CP art. 14; Ley 24.660 arts. 15, 17, 54, 56 bis, 56 quáter y 229: cambia progresividad, plazos y exclusiones.
+P-15.232 | 18/01/2021 | 27/01/2021* | Ley 12.256 arts. 100, 105: catálogo e intervención de víctima.
+N-27.785 | 07/03/2025 | 08/03/2025 (art. 10) | CP arts. 50 y 58: reincidencia y unificación de condenas.
+N-27.801 | 09/03/2026 | 05/09/2026 (art. 52, 180 días) | Régimen penal juvenil; revisar reglamentación y transición.
+* Fechas calculadas de acuerdo con la regla general de vigencia (ocho días posteriores a la publicación, comienzo al día siguiente), acordes al formulario donde figuran. Verificar cláusula particular, publicación y eventual vigencia especial si la fecha del hecho está en el entorno de un cambio. Los antecedentes más antiguos (leyes originales 12.256, 24.660, CP y reformas previas) requieren cotejar texto histórico y fecha de vigencia exacta; no proyectar retrospectivamente versiones actuales. Ley 26.813 no modifica por sí sola art. 14 CP ni crea un catálogo nuevo de prohibiciones.
+
+2. CATÁLOGOS DE EXCLUSIÓN (REFERENCIAS EXACTAS A CONTROLAR)
+NACIONAL CP-14:
+- Antes de N-25.892: prohibición por reincidencia; cotejar versión histórica exacta del CP, incluidas reformas anteriores para hechos muy antiguos.
+- N-25.892 hasta N-27.375: art. 80 inc. 7; art. 124; art. 142 bis anteúltimo párrafo; art. 165; art. 170 anteúltimo párrafo. Se mantiene reincidencia como impedimento distinto.
+- N-27.375 en adelante: catálogo N-2017 (abajo), más impedimento separado de reincidencia.
+
+NACIONAL 24.660-56 BIS:
+- Ley 24.660 original: sin catálogo del art. 56 bis.
+- N-25.948 hasta N-27.375: arts. 80 inc. 7; 124; 142 bis anteúltimo párrafo (muerte intencional); 165; 170 anteúltimo párrafo (muerte intencional). Afecta período de prueba y LA, entre otros institutos.
+- N-27.375 en adelante: catálogo N-2017. Afecta período de prueba y LA; activa evaluación separada del art. 56 quáter.
+
+N-2017 | Catálogo CP art. 14 y Ley 24.660 art. 56 bis según Ley 27.375, referencias coincidentes:
+1) CP art. 80 (todos sus incisos).
+2) CP arts. 119, 120, 124, 125, 125 bis, 126, 127, 128 párrafos primero y segundo, 130.
+3) CP art. 142 bis anteúltimo párrafo (muerte intencional).
+4) CP art. 144 ter inc. 2 (tortura seguida de muerte).
+5) CP arts. 165 y 166 inc. 2 segundo párrafo.
+6) CP art. 170 antepenúltimo y anteúltimo párrafos (muerte).
+7) CP arts. 145 bis y 145 ter.
+8) CP art. 41 quinquies, cuando sea aplicable.
+9) CP art. 306.
+10) Ley 23.737 arts. 5, 6 y 7, o ley que la sustituya.
+11) Código Aduanero arts. 865, 866 y 867.
+No confundir art. 166 inc. 2 segundo párrafo con cualquier robo agravado; ni art. 128 tercer párrafo con primero/segundo. Controlar calificación firme, párrafo e inciso, no la descripción coloquial. Para art. 128 tercer párrafo, 129 segundo párrafo y 131 revisar reglas especiales de informes y participación (arts. 17 y 54 nacionales); no son, por sí solos, los tipos enumerados en N-2017. Revisar cambios en las remisiones y supuestos de tentativa/participación/concurso; no asumir exclusión automática ante diferencias.
+
+PROVINCIAL 12.256-100:
+- Antes P-12.543: consultar versión original y eventuales cambios. La fuente histórica de 1999 exige verificación individual.
+- P-12.543: CP arts. 80; 119 cuarto párrafo incs. a-f; 124; 142 bis último párrafo; 144 ter inc. 2; 165; 186 inc. 5. Prohibición expresa sobre régimen abierto, ST y otros institutos enumerados, incluida LA.
+- P-13.177: arts. 80; delitos del Título III CP; 142 bis último párrafo; 144 ter inc. 2; 165; 186 inc. 5. Prohibición expresa sobre ingreso a régimen abierto, ST y LA, entre otros.
+- P-14.296: CP arts. 80 salvo inc. 1; 119 párrafos segundo, tercero y cuarto; 120 segundo párrafo; 124, 125, 125 bis, 126, 127, 128; 142 bis último párrafo; 144 ter inc. 2; 165; 170 anteúltimo párrafo (muerte intencional). Exclusión expresa de ST, LA y otros institutos enumerados; ya no menciona ingreso al régimen abierto en la cláusula de prohibición.
+- P-15.232: CP arts. 79; 80; todo Título III del Libro Segundo; 142 bis último párrafo; 144 ter inc. 2; 165; 170 anteúltimo párrafo (muerte intencional). Alcance explícito: ST, LA y restantes modalidades enumeradas; no prohibición textual general de ingreso al régimen abierto.
+- En P-12.543, P-13.177, P-14.296 y P-15.232 existe una excepción limitada de ST por trabajo o estudio: últimos seis meses previos a LC si correspondiere, un día por año según requisitos del art. 100 de la versión; no acumulación trabajo/estudio simultáneo. Evaluar y explicitar condiciones, no marcar como ST ordinaria.
+IMPORTANTE: una inclusión en catálogo es un dato distinto del alcance jurídico de la exclusión. Ejemplo: art. 79 está incluido en P-15.232 y no en N-2017; el art. 100 moderno afecta ST/LA pero no enumera ingreso al régimen abierto como prohibido. Cotejar separadamente nivel provincial/nacional y ley temporalmente aplicable.
+
+3. MATRIZ DE LOS SEIS INSTITUTOS DEL FORMULARIO
+Cada fila debe conservar: instituto | fecha del hecho | versiones relevantes | inclusión por delito y catálogo | fecha temporal | ley aplicable | impedimento concreto | ley más benigna y ventaja | informes faltantes.
+
+01 RÉGIMEN ABIERTO
+LOCAL: Ley 12.256 arts. 100, 119-122. Sin mínimo temporal general en esas normas. Requiere evaluación criminológica y autorización judicial; el art. 100 moderno permite apartamiento fundado o informes complementarios. Examinar restricciones de modalidades concretas, no trasladar ST nacional automáticamente al régimen local.
+NACIONAL (referencia distinta): Ley 24.660 arts. 15 y 56 bis. Desde N-27.375 el período de prueba exige mitad de pena temporal, 15 años para perpetua, o 3 años tras pena si accesoria art. 52; propuesta basada en observación y tratamiento, conducta/concepto ejemplares, ausencia de causa abierta u otra condena pendiente; controlar N-2017. Antes de N-27.375, art. 15 no fijaba ese mínimo expreso para ingreso; examinar versión histórica. Consignar fecha de período de prueba cuando se calcula, identificada como tal.
+CATÁLOGO: provincial art. 100 según versión y alcance; nacional 56 bis para período de prueba. No tratarlos como idénticos.
+
+02 SALIDAS TRANSITORIAS
+LOCAL: Ley 12.256 arts. 100, 146-147 (P-14.296 y posteriores). Temporal sin accesoria: mitad de pena, con tope de 15 años de espera; perpetua 15 años; accesoria art. 52, tres años luego de la pena. Conducta ejemplar o máximo alcanzable; ausencia de causa abierta con detención interesada u otra condena pendiente; asesoramiento art. 100. Versiones anteriores requieren cotejo particular.
+NACIONAL: Ley 24.660 art. 17 previo N-27.375: mitad de pena temporal; perpetua 15 años; accesoria art. 52, tres años posteriores al cumplimiento. N-26.813 agregó informes especiales sin cambiar fracciones. Desde N-27.375: además de acceso al período de prueba, espera desde ingreso efectivo: pena mayor de 10 años, 1 año; mayor de 5 y hasta 10 años, 6 meses; menor de 5 años, desde ingreso. La redacción deja sin solución literal clara a exactamente 5 años: advertir, no resolver por fórmula silenciosa. Sin fecha de ingreso efectivo, indicar fecha mínima teórica condicionada, no afirmar cumplimiento. Revisar informes, conducta/concepto y causa pendiente.
+CATÁLOGOS: art. 100 local y art. 56 bis nacional; examinar excepción provincial trabajo/estudio. Reconocer criterio de defensa provincial si más favorable y sostenible, no confundir regímenes.
+
+03 LIBERTAD ASISTIDA PREVIA A LA LIBERTAD CONDICIONAL
+LOCAL: Ley 12.256 art. 104 (P-14.296), arts. 100 y 105. Solo perpetua o pena mayor de tres años, seis meses antes del plazo de LC; restantes condiciones de LC, incluida ausencia de impedimento por reincidencia y catálogo art. 14, junto con máximo de conducta alcanzable. Verificar catálogo provincial art. 100 separado y demás requisitos.
+Fecha = fecha de LC ya ajustada menos seis meses calendario. Si no corresponde LC por impedimento sustancial, no declarar viable. Si pena de tres años o menos, no corresponde esta modalidad según art. 104. No confundir con LA por agotamiento.
+
+04 LIBERTAD CONDICIONAL
+CP arts. 13, 14, 15 y 50. Desde N-25.892: perpetua 35 años; pena superior a 3 años, dos tercios; pena hasta 3 años, prisión 8 meses / reclusión 1 año. Antes N-25.892, perpetua: 20 años según versión histórica, cotejar reformas intermedias. Conducta reglamentaria regular y pronóstico individual favorable según versión. Catálogo CP-14 y reincidencia por separado. Si está prohibida, mostrar fecha teórica como referencia cuando sea útil, sin declarar viabilidad. Art. 13 también contiene obligaciones y reglas de egreso; no confundir con requisito temporal.
+
+05 LIBERTAD ASISTIDA PREVIA AL AGOTAMIENTO
+CRITERIO DE LA DEFENSA: hecho anterior a 06/08/2017, evaluar anticipación de seis meses y vía provincial (arts. 100, 104 y 105 Ley 12.256), además del régimen nacional histórico; desde 06/08/2017, arts. 54 y 229 Ley 24.660, tres meses antes del vencimiento. No aplicar sin revisar sucesión legislativa por art. 2 CP, exclusiones y competencia.
+NACIONAL histórico: art. 54 anterior a N-27.375, seis meses, sin accesoria del art. 52; riesgo grave como excepción fundada; N-25.948 incorpora exclusiones para LA y N-26.813 informes especiales. Desde N-27.375: tres meses, pena temporal, sin accesoria art. 52, art. 56 bis, máximo de conducta, informes; riesgo grave para condenado, víctima o sociedad. Reincidencia declarada no constituye por sí sola exclusión del art. 54. 
+LOCAL: seis meses antes de agotamiento (art. 104), con catálogo provincial art. 100 y asesoramiento art. 105. No confundir con modalidad previa a LC.
+Fecha = vencimiento ajustado menos meses calendario según régimen seleccionado. No volver a descontar detenciones.
+
+06 RÉGIMEN PREPARATORIO PARA LA LIBERACIÓN
+N-27.375: Ley 24.660 arts. 56 bis y 56 quáter. Para condenados por delitos comprendidos en el catálogo nacional aplicable; no procede automáticamente por mera reincidencia o exclusión provincial. Programa individual, reglamentos observados regularmente, informes de dirección y peritos con pronóstico favorable. Para pena temporal, apertura un año calendario antes del vencimiento ajustado: primeros 3 meses preparación intramuros, siguientes 6 meses salidas acompañadas, últimos 3 meses posibilidad de salidas sin supervisión; salidas diurnas hasta 12 horas. No equivale a libertad anticipada plena. Si no hay vencimiento determinable, no inventar fecha; elevar a revisión. Antes N-27.375 este régimen legal específico no existía: estudiar si corresponde régimen anterior favorable o vía alternativa. No usarlo para cancelar derechos reconocidos por ley anterior más favorable.
+
+4. CONTROLES TRANSVERSALES Y DERIVACIÓN DE CASOS COMPLEJOS
+REINCIDENCIA (CP arts. 50-51).
+- Registrar lo declarado en sentencia sin modificarlo. Revisar último antecedente potencialmente computable, en cronología inversa. Criterio de defensa: fecha del nuevo hecho posterior a firmeza de condena anterior; no inferir firmeza del registro, sentencia o agotamiento. Si no surge, expresarlo.
+- Antes 08/03/2025: art. 50 según Ley 23.057; exige cumplimiento efectivo total o parcial anterior, nuevo delito punible con pena privativa de libertad. Exclusiones históricas: delitos políticos, exclusivamente militares, amnistiados o hechos siendo menor.
+- Desde 08/03/2025: art. 50 según Ley 27.785; dos o más condenas privativas de libertad, primera firme; no exige cumplimiento efectivo anterior. Excluye amnistiados y hechos de menores de 18. Condena extranjera solo según condición del art. 50. Comparar ley más benigna sin confundir el nuevo texto con el histórico.
+- Plazo de extinción del antecedente desde cumplimiento: duración de pena anterior, mínimo 5 años y máximo 10. Si no surge fecha de cumplimiento, no afirmar vencimiento. Caducidad registral art. 51 es cuestión distinta. No excluir LA nacional por reincidencia sola.
+
+CÓMPUTO Y UNIFICACIÓN (CP arts. 2, 3, 24, 58; CPP BA pertinente).
+- Usar pena única firme para todas las fracciones, no calcular exclusivamente sobre última condena. Diferenciar unificación de penas/de condenas; desde 08/03/2025 art. 58, suma aritmética para unificación de condenas; revisar art. 2 CP, tipo de unificación y hechos anteriores. No corregir pena firme por fórmula automática.
+- Identificar privaciones efectivamente computables, interrupciones, superposiciones, créditos judicialmente reconocidos y períodos cuya imputación requiere verificar. No duplicar días. Calcular vencimiento y fracciones desde fecha base y crédito una sola vez. Para períodos discontinuos, reconstruir calendario real; si hay divergencia relevante, revisión manual. El criterio interno tolera 1 día de diferencia y conserva fecha judicial; no oculta otro error ni urgencia.
+- Arts. 2 y 3 CP: ley penal más benigna y regla favorable para prisión preventiva. Si resulta pertinente, consultar Ley 24.390 (versiones originales y modificatorias), Ley 25.430 y Ley 27.362; no aplicar automáticamente cómputo 2x1.
+- Estímulo educativo: art. 140 Ley 24.660, Ley 26.695; verificar certificaciones y créditos reconocidos. No equivale a descuento indiscriminado del vencimiento, ni aplicarlo a cada plazo sin examinar alcance.
+- Régimen juvenil: edad exacta a cada hecho. Comparar leyes 22.278/22.803, Ley 13.634 BA, Ley 27.801 (vigencia según art. 52), Decreto 875/2026 y transición. Art. 19 Ley 27.801: prohíbe perpetua, máximo de 15 años para penas juveniles aun en concurso real, posible sustitución luego de dos tercios con requisitos específicos. No extender mecánicamente el tope juvenil a pena única por hechos juveniles y adultos. Determinar internaciones computables y ámbito de cada norma. Marcar revisión intensiva.
+- Alerta: reforma que cruza intervalo del hecho, hecho juvenil, pena mixta, perpetua, accesoria art. 52, unificación controvertida, conflicto nacional/provincial o constitucional, ley especial, dato dudoso que altera libertad, vencimiento próximo, cálculo no coincidente o norma novedosa. Resolver aisladamente la cuestión; no reconstruir ficha.
+
+5. FUENTES Y TRAZABILIDAD
+Fuentes del proyecto: tomo 01 (CP, CPP BA, leyes 12.256 y 24.660); tomo 02 (reformas nacionales y cómputos); tomo 03 (reformas bonaerenses); tomo 04 (juvenil); tomo 05 (complementarias). Normativa_ingresos.zip contiene textos históricos individuales. No leer íntegramente todos los tomos por cada ingreso: abrir la norma/fila pertinente y contrastar con fuente oficial si el caso lo exige.
+Contraste oficial realizado para esta base:
+CP actualizado https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion
+Ley 24.660 actualizada https://www.argentina.gob.ar/normativa/nacional/ley-24660-37872/actualizacion
+Ley 12.256 actualizada https://normas.gba.gob.ar/documentos/7zdkRhM6.html
+Ley 25.892 https://www.argentina.gob.ar/normativa/nacional/ley-25892-2004-95268/texto
+Ley 25.948 https://www.argentina.gob.ar/normativa/nacional/ley-25948-100947/texto
+Ley 26.813 https://www.argentina.gob.ar/normativa/nacional/ley-26813-207403
+Ley 27.375 https://www.boletinoficial.gob.ar/detalleAviso/primera/168141/20170728
+Ley 27.785 https://www.argentina.gob.ar/normativa/nacional/ley-27785-2025-410382/texto
+Ley 12.543 https://normas.gba.gob.ar/ar-b/ley/2000/12543/4318
+Ley 13.177 https://normas.gba.gob.ar/ar-b/ley/2004/13177/3683
+Ley 14.296 https://normas.gba.gob.ar/ar-b/ley/2011/14296/11510
+Ley 15.232 https://normas.gba.gob.ar/ar-b/ley/2021/15232/223793
+Ley 27.801 https://www.argentina.gob.ar/normativa/nacional/ley-27801-423722/texto
+BO Nación https://www.boletinoficial.gob.ar/
+BO Provincia https://boletinoficial.gba.gob.ar/
+Normas GBA https://normas.gba.gob.ar/
+Consultar links oficiales con cada ingreso; registrar fecha de consulta, novedad y efecto, o alcance de verificación fallida. Los textos antiguos, el alcance práctico de reglas especiales, los límites de las remisiones y los cambios posteriores a la fecha de base siguen sujetos a control individual. No afirmar ausencia de reformas sin consultar repositorios oficiales.
+
+6. SALIDA Y AUDITORÍA ÚNICA
+Construir los seis renglones incluso si no procede el instituto. Usar “No surge”, “No corresponde”, “Sin mínimo general local” o fecha concreta según corresponda. Diferenciar requisito temporal cumplido, viabilidad prima facie, impedimento sustantivo, falta de documentación/informes y concesión judicial. Repetir fechas definitivas en encabezado y cuadro. Verificar datos fuente, créditos, catálogos por delito, leyes y fechas aplicadas, fecha de egreso, pedidos, reincidencia y consistencia del Word en una sola carilla. No repetir comprobaciones correctas. En el chat solo fuentes/fecha de consulta y alertas relevantes. El prompt detallado conserva las reglas de presentación; esta matriz no lo sustituye aún.

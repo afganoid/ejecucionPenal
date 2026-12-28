@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://cdn.jsdelivr.net; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Control de ingresos · Ejecución penal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Control de ingresos</h1>
+  <p>Ejecución penal bonaerense · todo se procesa en este navegador: los expedientes no se envían a ningún servidor.</p>
+</header>
+<main>
+  <div id="estado" class="status" role="status">Cargando motor de cálculo…</div>
+  <div class="warning">Herramienta de apoyo, no dictamen. Hasta completar la validación institucional, usar solo casos ficticios o anonimizados. Todo resultado requiere control jurídico.</div>
+
+  <section id="normativa">
+    <h2>Estado normativo oficial</h2>
+    <div id="normativa-estado">Consultando constancia del monitor…</div>
+  </section>
+
+  <section>
+    <h2>Trabajo</h2>
+    <div class="row">
+      <label>Persona <select id="persona"></select></label>
+      <button id="agregar-persona" class="secondary">Agregar persona</button>
+      <button id="eliminar-persona" class="secondary">Eliminar persona</button>
+      <label>Fecha de control <input id="fecha-control" class="fecha" placeholder="DD/MM/AAAA"></label>
+    </div>
+    <div class="row">
+      <button id="guardar" class="secondary">Guardar trabajo (.json)</button>
+      <label class="boton secondary">Abrir trabajo <input id="abrir" type="file" accept=".json" hidden></label>
+      <button id="ejemplo" class="secondary">Cargar caso ficticio</button>
+      <button id="limpiar" class="secondary">Borrar todo</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Documentación del caso</h2>
+    <p>PDF, DOCX, imágenes (JPG/PNG), TXT o ZIP. Incluí sentencia, cómputo, informes, antecedentes y anexos.</p>
+    <input id="archivos" type="file" multiple accept=".pdf,.docx,.zip,.txt,.jpg,.jpeg,.png,.webp,.bmp,.gif">
+    <label class="inline"><input type="checkbox" id="ocr-todo"> OCR también en páginas con texto nativo</label>
+    <button id="procesar">Procesar documentos</button>
+    <div id="fuentes-resumen"></div>
+    <details id="fuentes-detalle"><summary>Texto extraído por fuente</summary><input id="buscar" placeholder="Buscar en el expediente…"><div id="fuentes"></div></details>
+    <h3>Datos detectados</h3>
+    <p><small>Hacé foco en un campo del registro y luego clic en un dato detectado: se copia el valor y su cita documental.</small></p>
+    <div class="row"><select id="filtro-cand"><option value="">Todos</option><option>fecha</option><option>artículo</option><option>pena</option><option>reincidencia</option><option>DNI</option></select></div>
+    <div id="candidatos" class="candidatos"></div>
+  </section>
+
+  <section id="registro">
+    <h2>2. Registro estructurado</h2>
+    <p><small>Dejá vacío lo que no surge: nunca se transforma en negativo ni en cero. Fechas DD/MM/AAAA.</small></p>
+    <fieldset><legend>Identidad</legend>
+      <label>Apellido y nombre <input data-k="nombre"></label>
+      <label>Nacimiento <input data-k="nacimiento" class="fecha"></label>
+    </fieldset>
+    <fieldset><legend>Hecho y sentencia</legend>
+      <label>Hecho desde <input data-k="hecho_desde" class="fecha"></label>
+      <label>Hecho hasta (si es intervalo) <input data-k="hecho_hasta" class="fecha"></label>
+      <label>Fecha de sentencia <input data-k="sentencia_fecha" class="fecha"></label>
+    </fieldset>
+    <fieldset><legend>Calificación legal (un renglón por delito)</legend>
+      <div id="lista-delitos"></div><button class="secondary" data-agregar="delitos">Agregar delito</button>
+    </fieldset>
+    <fieldset><legend>Pena firme (pena única si corresponde)</legend>
+      <label>Tipo <select data-k="pena.tipo"><option value="">No surge</option><option value="prision">Prisión</option><option value="reclusion">Reclusión</option><option value="perpetua">Perpetua</option></select></label>
+      <label>Años <input data-k="pena.anos" data-t="int" type="number" min="0"></label>
+      <label>Meses <input data-k="pena.meses" data-t="int" type="number" min="0"></label>
+      <label>Días <input data-k="pena.dias" data-t="int" type="number" min="0"></label>
+      <label>Accesoria art. 52 <select data-k="pena.accesoria_art52" data-t="bool"><option value="">No surge</option><option value="false">No</option><option value="true">Sí</option></select></label>
+      <label>Unificación <select data-k="pena.unificacion" data-t="bool"><option value="">No surge</option><option value="false">No</option><option value="true">Sí</option></select></label>
+      <label>Clase de unificación <select data-k="pena.unificacion_tipo"><option value="">—</option><option value="unificación de penas">De penas</option><option value="unificación de condenas, suma aritmética art. 58 CP">De condenas</option></select></label>
+      <label class="ancho">Otras causas o detenciones <input data-k="otras_causas"></label>
+    </fieldset>
+    <fieldset><legend>Detención y créditos</legend>
+      <label>Detenido desde (fecha base del cómputo) <input data-k="inicio" class="fecha"></label>
+      <label>Períodos anteriores <select data-k="creditos_modo"><option value="no_surge">No surge</option><option value="ninguno_comprobado">Ausencia comprobada</option><option value="periodos">Períodos reconocidos</option><option value="global">Total judicial sin fechas</option></select></label>
+      <label>Total global (días) <input data-k="credito_global" data-t="int" type="number" min="0"></label>
+      <div id="lista-creditos"></div><button class="secondary" data-agregar="creditos">Agregar período anterior</button>
+      <label>Interrupciones <select data-k="interrupciones_modo"><option value="no_surge">No surge</option><option value="continuidad_comprobada">Continuidad comprobada</option><option value="periodos">Hubo interrupciones</option></select></label>
+      <div id="lista-interrupciones"></div><button class="secondary" data-agregar="interrupciones">Agregar interrupción</button>
+      <label>Vencimiento judicial <input data-k="vencimiento_judicial" class="fecha"></label>
+      <label>Ingreso efectivo a período de prueba <input data-k="ingreso_prueba" class="fecha"></label>
+      <label>Estímulo educativo <select data-k="estimulo_educativo" data-t="bool"><option value="">No surge</option><option value="false">No</option><option value="true">Sí</option></select></label>
+    </fieldset>
+    <fieldset><legend>Reincidencia y antecedente</legend>
+      <label>Reincidencia declarada <select data-k="reincidencia_declarada"><option value="no_surge">No surge</option><option value="si">Sí</option><option value="no">No</option></select></label>
+      <label>Última condena potencialmente computable <select data-k="antecedente.existe"><option value="no_surge">No surge</option><option value="si">Sí</option><option value="no">No hay</option></select></label>
+      <label>Fecha de condena <input data-k="antecedente.fecha_condena" class="fecha"></label>
+      <label>Pena (texto) <input data-k="antecedente.pena_texto"></label>
+      <label>Años <input data-k="antecedente.anos" data-t="int" type="number" min="0"></label>
+      <label>Meses <input data-k="antecedente.meses" data-t="int" type="number" min="0"></label>
+      <label>Días <input data-k="antecedente.dias" data-t="int" type="number" min="0"></label>
+      <label>Fecha del hecho anterior <input data-k="antecedente.hecho" class="fecha"></label>
+      <label>Firmeza <input data-k="antecedente.firmeza" class="fecha"></label>
+      <label>Cumplimiento <input data-k="antecedente.cumplimiento" class="fecha"></label>
+      <label>¿Cumplió pena antes del nuevo hecho? <select data-k="antecedente.cumplimiento_previo"><option value="no_surge">No surge</option><option value="total">Total</option><option value="parcial">Parcial</option><option value="no">No</option></select></label>
+      <label>¿Dos o más condenas privativas? <select data-k="antecedente.dos_condenas"><option value="no_surge">No surge</option><option value="si">Sí</option><option value="no">No</option></select></label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>3. Análisis normativo</h2>
+    <button id="analizar">Analizar catálogos y versiones</button>
+    <div id="analisis"></div>
+    <label>Constancia del contraste oficial para este ingreso (fuentes, fecha, novedades o limitaciones; sin datos personales)
+      <textarea data-k="constancia" rows="3"></textarea></label>
+  </section>
+
+  <section>
+    <h2>4. Cálculo</h2>
+    <button id="calcular">Calcular escenarios</button>
+    <div id="calculos"></div>
+  </section>
+
+  <section>
+    <h2>5. Ficha preliminar y revisión</h2>
+    <button id="preparar">Preparar ficha</button>
+    <div id="ficha"></div>
+    <div id="auditoria"></div>
+    <div class="row">
+      <button id="auditar" class="secondary">Auditar</button>
+      <label class="inline"><input type="checkbox" id="revisado"> Revisión jurídica focalizada realizada</label>
+      <button id="descargar" disabled>Descargar Word</button>
+      <button id="descargar-alertas" class="secondary">Descargar alertas y constancia</button>
+    </div>
+  </section>
+  <footer>Sin cookies ni analítica. Librerías cargadas desde cdn.jsdelivr.net; el contenido de los expedientes nunca sale del navegador. <a href="https://github.com/doliaku/ejecucionPenal">Código fuente</a>.</footer>
+</main>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
