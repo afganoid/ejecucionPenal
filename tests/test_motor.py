@@ -103,6 +103,41 @@ class Analisis(unittest.TestCase):
         self.assertEqual(f['institutos']['regimen_preparatorio']['fecha'], 'No corresponde')
 
 
+class Revision(unittest.TestCase):
+    def test_escenarios_lc_por_version(self):
+        d = base(hecho_desde='01/07/2017', hecho_hasta='30/09/2017', reincidencia_declarada='no',
+                 delitos=[{'ley': 'CP', 'art': '166', 'inc': '2', 'parr': '2'}])
+        a = reglas.analizar(d, CONTROL)
+        self.assertEqual([e['regimen']['lc_impedida'] for e in a['escenarios']], [False, True])
+
+    def test_delito_sin_articulo_en_revision(self):
+        d = base(reincidencia_declarada='no', delitos=[{'ley': 'CP', 'art': '164'}, {'ley': 'CP', 'texto': 'Delito sin artículo'}])
+        a, _, f = flujo(d)
+        self.assertEqual(a['catalogos']['ley12256_100']['resultado'], 'revisar')
+        self.assertFalse(f['institutos']['st_local']['pedido'])
+
+    def test_la_agotamiento_post_2017_catalogo_nacional(self):
+        d = base(hecho_desde='01/02/2021', hecho_hasta='01/02/2021', delitos=[{'ley': 'CP', 'art': '79'}])
+        a = reglas.analizar(d, CONTROL)
+        self.assertIs(a['institutos']['la_agotamiento']['excluido'], False)
+
+    def test_periodos_sin_filas_desconocido(self):
+        _, c, _ = flujo(base(creditos_modo='periodos', creditos=[]))
+        self.assertEqual(c[0]['resultado']['estado'], 'revision_requerida')
+
+    def test_lc_no_anterior_al_agotamiento_no_se_pide(self):
+        p = dict(base()['pena'], anos=0, meses=8)
+        _, c, f = flujo(base(pena=p, reincidencia_declarada='no', vencimiento_judicial=None))
+        self.assertIn('referencia', f['institutos']['lc']['fecha'])
+        self.assertFalse(f['institutos']['lc']['pedido'])
+
+    def test_auditoria_fecha_invalida(self):
+        d = base(); _, c, f = flujo(d)
+        f['institutos']['st_local']['fecha'] = '31/02/2026'
+        f['campos']['pedidos'] = ficha.pedidos_texto(f)
+        self.assertTrue(any('fecha válida' in e for e in ficha.auditar(f, d, c[0])['errores']))
+
+
 class Word(unittest.TestCase):
     def test_render_y_auditoria(self):
         d = base()
