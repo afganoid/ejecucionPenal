@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extraerRegistro, aplicarRegistro } from '../assets/autocompletar.js';
+import { extraerRegistro, aplicarRegistro, crearFuentesPorPersona } from '../assets/autocompletar.js';
 
 const doc = (fuente, texto, metodo = 'texto') => ({ fuente, texto, metodo });
 const sentencia = doc('Sentencia ficticia.pdf p. 1', `Apellido y nombre: Ejemplo, Alma Imaginaria
@@ -133,6 +133,26 @@ test('advierte fechas contrapuestas y lotes de varias personas sin copiar datos 
   persona.datos.nombre = 'Persona Inventada';
   assert.match(aplicarRegistro(persona, resultado).advertencias.join(' '), /no coincide/);
   assert.deepEqual(persona.evidencia, {});
+});
+
+test('cada persona se autocompleta con sus propias cargas y los registros sin asociación usan el lote guardado', () => {
+  const fuentesPorPersona = crearFuentesPorPersona();
+  const primera = nuevaPersona(), segunda = nuevaPersona(), abierta = nuevaPersona();
+  const otraSentencia = doc('Segunda sentencia ficticia.txt', 'Nombre: Bruno Ficticio\nPena: cinco años de prisión.');
+  const otroComputo = doc('Segundo cómputo ficticio.txt', 'Vencimiento judicial: 15/08/2030');
+  const todas = [sentencia, computo, otraSentencia, otroComputo];
+  fuentesPorPersona.agregar(primera, [sentencia, computo]);
+  fuentesPorPersona.agregar(segunda, [otraSentencia]);
+  fuentesPorPersona.agregar(segunda, [otroComputo]);
+
+  aplicarRegistro(primera, extraerRegistro(fuentesPorPersona.para(primera, todas)));
+  aplicarRegistro(segunda, extraerRegistro(fuentesPorPersona.para(segunda, todas)));
+  assert.equal(primera.datos.nombre, 'Ejemplo, Alma Imaginaria');
+  assert.equal(primera.datos.vencimiento_judicial, '13/09/2029');
+  assert.equal(segunda.datos.nombre, 'Bruno Ficticio');
+  assert.equal(segunda.datos.vencimiento_judicial, '15/08/2030');
+  assert.equal(segunda.datos.nacimiento, undefined);
+  assert.equal(fuentesPorPersona.para(abierta, todas), todas);
 });
 
 test('lee identidad y fechas de una tabla extraída de Word', () => {

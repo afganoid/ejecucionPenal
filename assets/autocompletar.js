@@ -69,6 +69,17 @@ const ordinales = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', '
 const ordinal = String.raw`(?:\d{1,2}[°º]?|${ordinales.join('|')}|primero|tercero|anteultimo|ultimo)`;
 const parrafo = String.raw`(?:\s*,?\s+(?:(?:parr(?:afo|\.)\s*(${ordinal}))|(${ordinal})\s+parrafo)\b)?`;
 
+export function crearFuentesPorPersona() {
+  const fuentes = new WeakMap();
+  return {
+    agregar(persona, nuevas) {
+      if (!fuentes.has(persona)) fuentes.set(persona, []);
+      fuentes.get(persona).push(...nuevas);
+    },
+    para: (persona, todas) => fuentes.get(persona) ?? todas,
+  };
+}
+
 export function extraerRegistro(fuentes) {
   const advertencias = new Set();
   const valores = new Map(), listas = new Map();
