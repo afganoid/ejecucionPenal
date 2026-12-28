@@ -293,6 +293,18 @@ test('solo interpreta como nombres de pila las palabras que empiezan con mayúsc
   comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
 });
 
+test('conserva las partículas en minúscula entre nombres de pila después de la coma', () => {
+  for (const nombre of ['Pérez García, María del Carmen', 'Gómez, José de la Cruz',
+    'Pérez García, María de las Mercedes', 'Gómez, José de los Santos', 'Gómez, María y José']) {
+    const fuentes = [doc('Sentencia ficticia.txt', `Condenar a ${nombre} a la pena de cinco años de prisión.`)];
+    const resultado = extraerRegistro(fuentes);
+    assert.equal(resultado.datos.nombre, nombre);
+    comprobarCitas(resultado.datos, resultado.evidencia, fuentes);
+  }
+  const incompleto = doc('Sentencia ficticia.txt', 'Condenar a Pérez García, María del, a la pena de cinco años de prisión.');
+  assert.equal(extraerRegistro([incompleto]).datos.nombre, 'Pérez García');
+});
+
 test('lee identidad y fechas de una tabla extraída de Word', () => {
   const fuentes = [doc('Sentencia ficticia.docx', 'Apellido y nombre | Persona Inventada\nFecha de nacimiento | 1.1.1990 | Fecha de sentencia | 14/12/2025', 'docx')];
   const { datos, evidencia } = extraerRegistro(fuentes);
