@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 FUENTES = RAIZ / 'normativa' / 'fuentes.json'
 ESTADO = RAIZ / 'normativa' / 'estado.json'
 CAMBIOS = RAIZ / 'normativa' / 'cambios.md'
-UA = 'Mozilla/5.0 (compatible; ejecucionPenal-monitor/1.0; +https://github.com/doliaku/ejecucionPenal)'
+UA = 'Mozilla/5.0 (compatible; ejecucionPenal-monitor/1.0; +https://github.com/afganoid/ejecucionPenal)'
 
 
 def texto_visible(raw):
