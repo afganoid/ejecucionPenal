@@ -3,7 +3,7 @@
 Aplicación web que reproduce el flujo del proyecto «Ingreso de detenidos, ejecución»:
 cargar documentación → extraer → registro con citas → análisis normativo → cálculo → ficha preliminar → auditoría → Word.
 
-**App:** https://doliaku.github.io/ejecucionPenal/
+**App:** https://afganoid.github.io/ejecucionPenal/
 
 ## Privacidad por diseño
 - Todo el procesamiento ocurre **en el navegador** (GitHub Pages solo sirve archivos estáticos). Los expedientes no se suben a ningún servidor ni a modelos de IA externos.
